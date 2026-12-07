@@ -1,0 +1,10 @@
+{
+  "name": "tms2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TMS2 · Turing Machine Simulator 2: simulatore web di macchine di Turing per la scuola.",
+  "scripts": {
+    "test": "node tools/test-engine.js",
+    "start": "python3 -m http.server 8080"
+  }
+}

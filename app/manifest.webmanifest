@@ -1,0 +1,19 @@
+{
+  "name": "TMS2 · Turing Machine Simulator 2",
+  "short_name": "TMS2",
+  "description": "Il simulatore di macchine di Turing per la scuola: quintuple, nastro animato, diagramma degli stati, esercizi con verifica.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050B08",
+  "theme_color": "#050B08",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
