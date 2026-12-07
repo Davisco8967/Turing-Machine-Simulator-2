@@ -44,9 +44,18 @@ programmi restano salvati nel browser di chi li scrive.
 python3 -m http.server 8080
 ```
 
-Poi apri <http://localhost:8080/app/>. Il workflow in
-`.github/workflows/pages.yml` esegue i test e pubblica il sito su GitHub
-Pages a ogni push su `main`.
+Poi apri <http://localhost:8080/app/>.
+
+## Pubblicazione su GitHub Pages
+
+Il sito è statico e non va compilato: GitHub Pages può servire il
+repository così com'è. In *Settings → Pages* scegli *Deploy from a branch*,
+il branch con il codice e la cartella `/ (root)`. Il file `.nojekyll` evita
+che GitHub elabori i file con Jekyll.
+
+In alternativa, con la sorgente *GitHub Actions*, il workflow in
+`.github/workflows/pages.yml` esegue i test e pubblica il sito a ogni push
+su `main`.
 
 ## Struttura
 
