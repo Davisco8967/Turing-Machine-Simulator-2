@@ -1303,7 +1303,8 @@
     var body = U.el('div', null, [
       U.el('div.about', null, [logo, U.el('div', null, [
         U.el('h3', { text: 'TMS2 · Turing Machine Simulator 2', style: 'margin:0 0 6px;font:650 18px var(--font-display)' }),
-        U.el('p', { style: 'margin:0 0 10px;color:var(--ink-2)', text: 'Il simulatore di macchine di Turing per la scuola: quintuple, nastro animato, diagramma degli stati, esercizi con verifica. Funziona anche senza connessione e non raccoglie dati: i programmi restano nel tuo browser.' })
+        U.el('p', { style: 'margin:0 0 10px;color:var(--ink-2)', text: 'Il simulatore di macchine di Turing per la scuola: quintuple, nastro animato, diagramma degli stati, esercizi con verifica. Funziona anche senza connessione e non raccoglie dati: i programmi restano nel tuo browser.' }),
+        U.el('p', { style: 'margin:0 0 10px;color:var(--ink-2)', html: 'Creato da <b>Denver Manalili</b> e <b>Davide Scozzi</b>.' })
       ])]),
       U.el('p.small', { style: 'color:var(--ink-2)', html: 'Le quintuple si leggono esattamente come nel simulatore usato a scuola e nelle gare, <b>JSTMSimulator</b> di VittGam (turingsimulator.net, licenza MIT): stessa sintassi, stessi passi, stesso risultato.' }),
       U.el('p.small.muted', { html: 'Caratteri: Geist e Geist Mono, Martian Mono e Unbounded, con licenza SIL Open Font License 1.1. Codici QR: libreria di Kazuhiko Arase (licenza MIT).' })

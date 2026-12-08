@@ -9,6 +9,8 @@ il diagramma degli stati che si accende mentre la macchina gira.
 Funziona nel browser, anche senza connessione, e non raccoglie dati: i
 programmi restano salvati nel browser di chi li scrive.
 
+Creato da **Denver Manalili** e **Davide Scozzi**.
+
 ## Che cosa fa
 
 - **Quintuple compatibili** con il simulatore della scuola: stessa sintassi

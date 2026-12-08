@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TMS2 · Turing Machine Simulator 2</title>
-<meta name="description" content="TMS2 è il simulatore di macchine di Turing per la scuola: scrivi le quintuple, guarda il nastro muoversi, il diagramma degli stati accendersi e ogni passo spiegato in italiano. Gratis, nel browser, anche dal telefono.">
+<meta name="description" content="TMS2 è un simulatore di macchine di Turing per la scuola. Scrivi le quintuple, segui la macchina sul nastro un passo alla volta e guarda il diagramma degli stati. Gratis, nel browser e sul telefono.">
 <meta name="theme-color" content="#050B08">
 <meta property="og:title" content="TMS2 · Turing Machine Simulator 2">
-<meta property="og:description" content="Il simulatore di macchine di Turing per la scuola. Quintuple, nastro animato, diagramma degli stati, esercizi con verifica.">
+<meta property="og:description" content="Un simulatore di macchine di Turing per la scuola, di Denver Manalili e Davide Scozzi.">
 <meta property="og:image" content="https://davisco8967.github.io/Turing-Machine-Simulator-2/assets/img/app-run.webp">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="app/icons/favicon.svg">
@@ -57,9 +57,10 @@
     </a>
     <nav class="nav-links" aria-label="Sezioni">
       <a href="#quintupla">Come funziona</a>
-      <a href="#prova">Provala</a>
+      <a href="#prova">Esempi</a>
       <a href="#viste">Viste</a>
-      <a href="#classe">Per la classe</a>
+      <a href="#classe">In classe</a>
+      <a href="#autori">Chi siamo</a>
       <a href="#domande">Domande</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="app/">Apri TMS2<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -75,13 +76,16 @@
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-copy">
       <p class="eyebrow eyebrow-chip"><span class="dot"></span>Turing Machine Simulator 2</p>
-      <h1 class="hero-title"><span class="line">Cinque simboli.</span><span class="line accent">Infinite macchine.</span></h1>
-      <p class="lead">TMS2 è il simulatore di macchine di Turing per la scuola. Scrivi le quintuple, premi play e guarda il nastro che si muove, il diagramma che si accende e ogni passo spiegato in italiano.</p>
+      <h1 class="hero-title"><span class="line">Macchine di Turing,</span><span class="line accent">un passo alla volta.</span></h1>
+      <p class="lead">TMS2 è un simulatore di macchine di Turing pensato per la scuola. Scrivi le quintuple come le scrivi in classe, premi play e segui la macchina sul nastro. Ogni passo è spiegato in italiano e puoi sempre tornare indietro.</p>
       <div class="actions">
         <a class="btn btn-primary btn-lg" href="app/">Apri il simulatore<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost btn-lg" href="#quintupla">Come funziona</a>
       </div>
-      <p class="hero-meta">Gratis · nel browser · anche dal telefono · funziona offline</p>
+      <a class="byline" href="#autori">
+        <span class="avatars" aria-hidden="true"><span class="av av-denver">DM</span><span class="av av-davide">DS</span></span>
+        <span>Creato da <b>Denver Manalili</b> e <b>Davide Scozzi</b></span>
+      </a>
     </div>
     <div class="hero-machine">
       <div class="wrap hero-bar">
@@ -96,7 +100,7 @@
           <button class="icon-btn" type="button" id="heroPlay" aria-label="Metti in pausa la macchina"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
         </div>
       </div>
-      <div class="wrap"><p class="hero-note">Questa è una vera macchina di Turing: cinque quintuple che contano in binario, senza fermarsi mai. Sopra il nastro sale la sua storia, un passo per riga.</p></div>
+      <div class="wrap"><p class="hero-note">La macchina qui sopra è vera: sono cinque quintuple che contano in binario e non si fermano mai. Ogni riga che sale è un passo già fatto.</p></div>
     </div>
   </section>
 
@@ -113,17 +117,17 @@
     <div class="wrap">
       <header class="head center" data-reveal>
         <p class="eyebrow">Il simulatore</p>
-        <h2 id="productTitle">Tutto in una schermata.</h2>
-        <p>A sinistra le quintuple, a destra la macchina. Sotto, il diagramma degli stati, la tabella e la traccia: tre modi di vedere la stessa macchina, sempre al passo con il nastro.</p>
+        <h2 id="productTitle">Codice, nastro e diagramma insieme</h2>
+        <p>A sinistra scrivi le quintuple, a destra c'è la macchina. Sotto trovi il diagramma degli stati, la tabella e la traccia, che si aggiornano mentre la macchina lavora.</p>
       </header>
       <div class="shot-stage">
         <figure class="window shot-tilt">
           <img src="assets/img/app-run.webp" alt="TMS2 durante l'esecuzione del palindromo: a sinistra le quintuple con la regola attuale evidenziata, a destra il nastro con la testina, il racconto del passo, i controlli e il diagramma degli stati con lo stato attuale acceso." width="2400" height="1500" loading="lazy">
         </figure>
-        <span class="callout c1"><b>Il codice si colora</b>La regola che sta per scattare si illumina.</span>
-        <span class="callout c2"><b>Ogni passo raccontato</b>In italiano: legge, scrive, si sposta.</span>
-        <span class="callout c3"><b>Avanti e indietro</b>Sulla linea del tempo, a 11 velocità.</span>
-        <span class="callout c4"><b>Il diagramma si accende</b>Sullo stato attuale e sull'ultima freccia percorsa.</span>
+        <span class="callout c1"><b>Codice colorato</b>La regola che sta per essere usata è evidenziata.</span>
+        <span class="callout c2"><b>Il passo spiegato</b>Cosa legge, cosa scrive e dove va la testina.</span>
+        <span class="callout c3"><b>Avanti e indietro</b>Con la barra del tempo e 11 velocità.</span>
+        <span class="callout c4"><b>Diagramma degli stati</b>Lo stato in cui si trova la macchina è acceso.</span>
       </div>
     </div>
   </section>
@@ -134,7 +138,7 @@
       <div class="wrap anatomy-in">
         <header class="head center">
           <p class="eyebrow">Come funziona</p>
-          <h2 id="anatomyTitle">Una regola, cinque parti.</h2>
+          <h2 id="anatomyTitle">Come si legge una quintupla</h2>
         </header>
         <p class="sr-only">La quintupla di esempio è (0, A, 1, B, &gt;).</p>
         <div class="quint" id="quint" aria-hidden="true">
@@ -147,13 +151,13 @@
           <div class="mini-head"><span class="mini-state">stato <b class="s0">0</b><b class="s1">1</b></span></div>
         </div>
         <div class="captions" id="captions">
-          <p data-k="0">Una macchina di Turing ha un nastro diviso in celle, una testina che legge una cella alla volta e un elenco di regole. Ogni regola si scrive come una <b>quintupla</b>.</p>
-          <p data-k="1"><b>Lo stato attuale.</b> La macchina è sempre in uno stato, come un segnalibro che ricorda a che punto è. Si parte dallo stato 0.</p>
-          <p data-k="2"><b>Il simbolo letto.</b> La testina guarda la cella su cui si trova. Qui c'è una A, quindi vale questa regola.</p>
-          <p data-k="3"><b>Il nuovo stato.</b> La regola dice in quale stato passare: da 0 a 1.</p>
-          <p data-k="4"><b>Il simbolo scritto.</b> Al posto della A la macchina scrive una B.</p>
-          <p data-k="5"><b>Il movimento.</b> Poi la testina si sposta: <code>&gt;</code> a destra, <code>&lt;</code> a sinistra, <code>-</code> resta ferma.</p>
-          <p data-k="6">E si ricomincia, con la regola per lo stato 1 e il simbolo C. Quando non ce n'è nessuna, la macchina si ferma. <b>Tutto qui</b>: con regole così si può calcolare tutto quello che calcola un computer.</p>
+          <p data-k="0">Una macchina di Turing ha un nastro diviso in celle e una testina che legge una cella alla volta. Quello che deve fare lo decidono le regole, che si scrivono come quintuple.</p>
+          <p data-k="1">Il primo valore è lo stato in cui si trova la macchina. All'inizio è sempre 0.</p>
+          <p data-k="2">Poi c'è il simbolo che la testina sta leggendo, qui una A. La regola vale solo se stato e simbolo corrispondono.</p>
+          <p data-k="3">Il terzo è lo stato in cui la macchina passa, in questo caso da 0 a 1.</p>
+          <p data-k="4">Il quarto è il simbolo da scrivere al posto di quello letto: la A diventa una B.</p>
+          <p data-k="5">L'ultimo dice dove va la testina: <code>&gt;</code> a destra, <code>&lt;</code> a sinistra, <code>-</code> resta dov'è.</p>
+          <p data-k="6">A questo punto la macchina cerca una regola per lo stato 1 con il simbolo C, e così via. Se non ne trova, si ferma.</p>
         </div>
         <ol class="an-dots" id="anDots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
       </div>
@@ -164,9 +168,9 @@
   <section class="section play" id="prova" aria-labelledby="provaTitle">
     <div class="wrap">
       <header class="head center" data-reveal>
-        <p class="eyebrow">Provala qui</p>
-        <h2 id="provaTitle">Non è un video. È la macchina.</h2>
-        <p>Qui sotto gira il motore di TMS2, lo stesso del simulatore. Scegli una macchina, cambia quello che c'è sul nastro e premi play.</p>
+        <p class="eyebrow">Esempi</p>
+        <h2 id="provaTitle">Prova qualche esempio</h2>
+        <p>Sono alcuni degli esempi che trovi in TMS2 e girano qui sulla pagina. Puoi cambiare quello che c'è sul nastro, premere play o aprirli nel simulatore.</p>
       </header>
       <div class="pg" id="pg" data-reveal>
         <div class="pg-chips" id="pgChips" role="group" aria-label="Scegli la macchina"></div>
@@ -204,8 +208,8 @@
     <div class="wrap">
       <header class="head center" data-reveal>
         <p class="eyebrow">Tre viste</p>
-        <h2 id="visteTitle">La stessa macchina, tre sguardi.</h2>
-        <p>Mentre la macchina lavora, le tre viste la seguono passo per passo. Scegli quella che ti fa capire meglio.</p>
+        <h2 id="visteTitle">Diagramma, tabella e traccia</h2>
+        <p>Sono tre modi di guardare la stessa macchina. Si aggiornano a ogni passo, quindi puoi usare quello che ti è più comodo.</p>
       </header>
       <div class="vw" data-reveal>
         <div class="vw-tabs" role="tablist" aria-label="Viste">
@@ -216,44 +220,17 @@
         <div class="vw-panels">
           <div class="vw-panel is-active" role="tabpanel" id="vp0" aria-labelledby="vt0">
             <figure class="window"><img src="assets/img/view-diagram.webp" alt="Il diagramma degli stati del palindromo: lo stato TORNA è acceso in verde e l'ultima freccia percorsa è tratteggiata in rosa." width="2000" height="856" loading="lazy"></figure>
-            <p><b>Gli stati sono cerchi, le regole sono frecce.</b> Lo stato attuale si accende e l'ultima freccia percorsa diventa rosa. Trascini gli stati, disegni nuove frecce e il codice si aggiorna da solo.</p>
+            <p>Ogni stato è un cerchio e ogni regola è una freccia. Lo stato attuale è verde e l'ultima freccia usata diventa rosa. Puoi spostare gli stati e disegnare nuove frecce, e il codice si aggiorna da solo.</p>
           </div>
           <div class="vw-panel" role="tabpanel" id="vp1" aria-labelledby="vt1" hidden>
             <figure class="window"><img src="assets/img/view-table.webp" alt="La tabella delle transizioni: una riga per stato, una colonna per simbolo; la riga dello stato attuale e la colonna del simbolo letto sono evidenziate." width="2000" height="856" loading="lazy"></figure>
-            <p><b>Una riga per ogni stato, una colonna per ogni simbolo.</b> Ogni casella dice cosa fa la macchina; quelle vuote sono i punti in cui si ferma. Con un clic su una casella aggiungi o cambi una regola.</p>
+            <p>C'è una riga per ogni stato e una colonna per ogni simbolo. In ogni casella trovi cosa fa la macchina, e dove la casella è vuota la macchina si ferma. Cliccando una casella aggiungi o modifichi una regola.</p>
           </div>
           <div class="vw-panel" role="tabpanel" id="vp2" aria-labelledby="vt2" hidden>
             <figure class="window"><img src="assets/img/view-trace.webp" alt="La traccia dell'ordinamento di 0 e 1: ogni riga è un passo, le celle sono colorate per simbolo e una linea rosa a zig-zag segue la testina." width="2000" height="856" loading="lazy"></figure>
-            <p><b>Tutta l'esecuzione in un'immagine.</b> Ogni riga è un passo, i colori sono i simboli e la linea rosa è il percorso della testina. Clicchi una riga e torni a quel passo.</p>
+            <p>Mostra tutta l'esecuzione in un'immagine sola. Ogni riga è un passo e la linea rosa segue la testina. Cliccando una riga torni a quel passo.</p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPATIBILITY -->
-  <section class="section compat" id="compatibile" aria-labelledby="compatTitle">
-    <div class="wrap compat-grid">
-      <div class="compat-copy" data-reveal>
-        <p class="eyebrow">Compatibile</p>
-        <h2 id="compatTitle">Le quintuple di scuola, uguali.</h2>
-        <p>TMS2 legge i programmi scritti per il simulatore che si usa a scuola (<a href="https://www.turingsimulator.net">turingsimulator.net</a>) e li esegue allo stesso modo: stessi passi, stesso stato finale, stesso nastro. Anche gli errori sono segnalati sulla stessa riga.</p>
-        <p>Per esserne sicuri, TMS2 è stato messo a confronto con il motore originale su <b>6000 programmi generati a caso</b>, giusti e sbagliati.</p>
-        <ul class="syntax">
-          <li><code>(0, a, 1, b, &gt;)</code><span>quintuple, anche più per riga</span></li>
-          <li><code>-</code><span>la cella vuota</span></li>
-          <li><code># …</code><span>commenti</span></li>
-          <li><code>[ABC] {ABC}</code><span>classi di simboli</span></li>
-          <li><code>A..Z</code><span>intervalli</span></li>
-          <li><code>[^A]</code><span>tutto tranne A</span></li>
-          <li><code>\(</code><span>simboli speciali</span></li>
-        </ul>
-      </div>
-      <div class="stats" data-reveal>
-        <div class="stat"><b data-count="2955">2955</b><span>programmi che si fermano con lo stesso nastro, nello stesso stato e dopo lo stesso numero di passi</span></div>
-        <div class="stat"><b data-count="2959">2959</b><span>programmi sbagliati, con l'errore segnalato sulla stessa riga</span></div>
-        <div class="stat"><b data-count="86">86</b><span>programmi che non si fermano mai, in nessuno dei due</span></div>
-        <div class="stat stat-zero"><b>0</b><span>differenze</span></div>
       </div>
     </div>
   </section>
@@ -262,16 +239,16 @@
   <section class="section classe" id="classe" aria-labelledby="classeTitle">
     <div class="wrap">
       <header class="head center" data-reveal>
-        <p class="eyebrow">Per la classe</p>
-        <h2 id="classeTitle">Fatto per la scuola. Ma non solo.</h2>
-        <p>Esercizi che si correggono da soli, una modalità per la LIM e programmi che passano da un telefono all'altro con un QR.</p>
+        <p class="eyebrow">In classe</p>
+        <h2 id="classeTitle">Pensato per la scuola</h2>
+        <p>L'abbiamo pensato per come si lavora a scuola: esercizi da correggere, la LIM e i programmi da passare ai compagni.</p>
       </header>
       <div class="bento">
         <article class="tile tile-ex" data-reveal>
           <div class="tile-copy">
-            <p class="kicker">14 esercizi · 3 livelli</p>
-            <h3>Scrivi, premi Verifica, scopri dove sbagli.</h3>
-            <p>Dal primo «trasforma le A in B» alla somma binaria. TMS2 prova la soluzione su tutti i casi e ti mostra quelli che non passano. Se ti blocchi, c'è un suggerimento.</p>
+            <p class="kicker">Esercizi</p>
+            <h3>14 esercizi con la correzione automatica</h3>
+            <p>Si parte da «Tutte B», dove ogni A diventa B, e si arriva alla somma binaria. Quando premi Verifica, TMS2 prova la tua soluzione su tutti i casi e ti dice quali non passano. Se sei bloccato puoi chiedere un suggerimento.</p>
           </div>
           <div class="ex-card" id="exCard" aria-label="Esempio di verifica dell'esercizio Somma binaria">
             <div class="ex-head"><span>Somma binaria</span><span class="lvl">Livello 3</span></div>
@@ -281,33 +258,33 @@
         </article>
         <article class="tile tile-qr" data-reveal>
           <div class="tile-copy">
-            <p class="kicker">Condividi</p>
-            <h3>Un link, un QR, tutta la classe.</h3>
-            <p>Il programma viaggia dentro il link: niente account e niente server. Inquadra il codice con il telefono e si apre l'incremento binario.</p>
+            <p class="kicker">Condivisione</p>
+            <h3>Passa un programma con un QR</h3>
+            <p>Il programma è tutto dentro il link, quindi non serve registrarsi. Prova a inquadrare il codice: si apre l'incremento binario.</p>
           </div>
           <a class="qr" id="qr" href="app/" aria-label="Apri l'incremento binario in TMS2"></a>
         </article>
         <article class="tile tile-lim" data-reveal>
           <div class="tile-copy">
-            <p class="kicker">Modalità LIM</p>
-            <h3>Leggibile dall'ultimo banco.</h3>
-            <p>Premi <kbd>L</kbd>: nastro, codice e diagramma diventano grandi. Con il tema chiaro si legge bene anche alla luce del giorno.</p>
+            <p class="kicker">LIM</p>
+            <h3>Modalità LIM</h3>
+            <p>Premendo <kbd>L</kbd> nastro, codice e diagramma diventano più grandi, così si leggono anche dal fondo dell'aula. Se c'è tanta luce puoi passare al tema chiaro.</p>
           </div>
           <figure class="window lim-shot"><img src="assets/img/lim.webp" alt="TMS2 in modalità LIM con il tema chiaro: nastro, codice e racconto del passo molto grandi." width="2400" height="1500" loading="lazy"></figure>
         </article>
         <article class="tile tile-err" data-reveal>
           <div class="tile-copy">
-            <p class="kicker">Errori spiegati</p>
-            <h3>Se sbagli, ti dice perché.</h3>
-            <p>Mentre scrivi, la riga sbagliata diventa rossa e TMS2 spiega cosa non va. Il messaggio qui sotto arriva dal motore vero.</p>
+            <p class="kicker">Errori</p>
+            <h3>Gli errori sono spiegati</h3>
+            <p>Se una regola è scritta male, la riga diventa rossa e TMS2 ti dice cosa non va. Questo è uno dei suoi messaggi:</p>
           </div>
           <div class="err" id="errDemo"></div>
         </article>
         <article class="tile tile-tapes" data-reveal>
           <div class="tile-copy">
             <p class="kicker">Più nastri</p>
-            <h3>Quando un nastro non basta.</h3>
-            <p>Con 8 parti una regola guida due nastri, con 11 ne guida tre.</p>
+            <h3>Anche con due o tre nastri</h3>
+            <p>Una regola con 8 parti usa due nastri, una con 11 ne usa tre.</p>
           </div>
           <div class="tapes2" aria-hidden="true">
             <code class="rule8">(0, [A..Z], -, 0, -, [A..Z], &gt;, &gt;)</code>
@@ -318,16 +295,16 @@
         <article class="tile tile-back" data-reveal>
           <div class="tile-copy">
             <p class="kicker">Passo indietro</p>
-            <h3>Torna indietro quando vuoi.</h3>
-            <p>Ogni passo è registrato: vai avanti, torni indietro o trascini la linea del tempo. Dalla moviola al turbo.</p>
+            <h3>Puoi tornare indietro</h3>
+            <p>TMS2 si ricorda ogni passo, quindi puoi andare avanti e indietro o trascinare la barra del tempo.</p>
           </div>
           <div class="scrub" aria-hidden="true"><i></i><b></b></div>
         </article>
         <article class="tile tile-guide" data-reveal>
           <div class="tile-copy">
             <p class="kicker">Guida</p>
-            <h3>17 capitoli in italiano.</h3>
-            <p>Dalla prima quintupla alle classi di simboli, con esempi che si aprono nel simulatore con un clic.</p>
+            <h3>Una guida in italiano</h3>
+            <p>17 capitoli, dalla prima quintupla alle classi di simboli. Gli esempi si aprono nel simulatore con un clic.</p>
           </div>
           <div class="guide-list" aria-hidden="true"><span>Le quintuple</span><span>Il nastro e la cella vuota</span><span>Classi di simboli</span><span>Regole ripetute</span><span>Più nastri</span></div>
         </article>
@@ -340,13 +317,13 @@
     <div class="wrap phone-grid">
       <div class="phone-copy" data-reveal>
         <p class="eyebrow">Sul telefono</p>
-        <h2 id="phoneTitle">In tasca, anche senza rete.</h2>
+        <h2 id="phoneTitle">Funziona anche sul telefono</h2>
         <ul class="checks">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Si apre da un link, senza installare nulla.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Dopo la prima apertura funziona anche offline.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Si installa come un'app sulla schermata Home.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Sopra la tastiera ci sono i tasti delle quintuple: parentesi, virgola, <code>-</code> <code>&lt;</code> <code>&gt;</code> <code>#</code>.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>I programmi restano nel tuo browser: niente registrazione.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Si apre da un link, senza installare niente.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Dopo la prima volta funziona anche senza internet.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Puoi aggiungerlo alla schermata Home come un'app.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Sopra la tastiera ci sono i tasti che servono per le quintuple, come parentesi, virgola, <code>-</code> <code>&lt;</code> <code>&gt;</code> e <code>#</code>.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>I programmi restano salvati nel browser e non serve un account.</span></li>
         </ul>
       </div>
       <div class="phones" aria-hidden="true">
@@ -357,42 +334,61 @@
     </div>
   </section>
 
+  <!-- AUTHORS -->
+  <section class="section authors-sec" id="autori" aria-labelledby="autoriTitle">
+    <div class="wrap authors-grid">
+      <div class="authors-copy" data-reveal>
+        <p class="eyebrow">Chi siamo</p>
+        <h2 id="autoriTitle">Fatto da due studenti</h2>
+        <p>TMS2 l'abbiamo fatto noi, Denver e Davide. A scuola le macchine di Turing le facciamo su un simulatore online e volevamo provare a farne uno più comodo, con il diagramma, gli esercizi e il passo indietro.</p>
+        <p class="credit-line">TMS2 ha preso spunto da <a href="https://www.turingsimulator.net">turingsimulator.net</a> e usa la stessa sintassi.</p>
+        <p>Se trovi un errore o hai un'idea, scrivici nelle <a href="https://github.com/Davisco8967/Turing-Machine-Simulator-2/issues">Issues su GitHub</a>.</p>
+      </div>
+      <div class="authors" data-reveal>
+        <article class="author">
+          <span class="av av-lg av-denver" aria-hidden="true">DM</span>
+          <h3>Denver Manalili</h3>
+        </article>
+        <article class="author">
+          <span class="av av-lg av-davide" aria-hidden="true">DS</span>
+          <h3>Davide Scozzi</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section faq-sec" id="domande" aria-labelledby="faqTitle">
     <div class="wrap faq-grid">
       <header class="head" data-reveal>
         <p class="eyebrow">Domande</p>
-        <h2 id="faqTitle">Domande frequenti.</h2>
-        <p>Non trovi la risposta? Scrivila nelle <a href="https://github.com/Davisco8967/Turing-Machine-Simulator-2/issues">Issues del progetto su GitHub</a>.</p>
+        <h2 id="faqTitle">Domande frequenti</h2>
+        <p>Se non trovi la risposta, scrivici nelle <a href="https://github.com/Davisco8967/Turing-Machine-Simulator-2/issues">Issues su GitHub</a>.</p>
       </header>
       <div class="faq" data-reveal>
         <details>
-          <summary>Che cos'è una macchina di Turing?</summary>
-          <p>È un modello di calcolo inventato da Alan Turing nel 1936: un nastro diviso in celle, una testina che legge e scrive un simbolo alla volta e un elenco di regole. Per quanto sia semplice, può eseguire qualsiasi algoritmo. Per questo si studia ancora oggi.</p>
+          <summary>Cos'è una macchina di Turing?</summary>
+          <p>È un modello di calcolo inventato da Alan Turing nel 1936. C'è un nastro diviso in celle, una testina che legge e scrive un simbolo alla volta e un elenco di regole. Sembra troppo semplice per servire a qualcosa, eppure può eseguire qualsiasi algoritmo.</p>
         </details>
         <details>
-          <summary>TMS2 è gratuito?</summary>
-          <p>Sì. Si usa dal browser, senza account e senza installare nulla.</p>
+          <summary>È gratis?</summary>
+          <p>Sì. Si usa dal browser e non devi installare niente né creare un account.</p>
         </details>
         <details>
-          <summary>I programmi del simulatore della scuola funzionano?</summary>
-          <p>Sì. TMS2 usa la stessa sintassi di turingsimulator.net, con lo stato iniziale 0, il trattino per la cella vuota, i commenti con # e le classi di simboli, e si comporta allo stesso modo. Copia le quintuple e incollale.</p>
-        </details>
-        <details>
-          <summary>Dove vengono salvati i miei programmi?</summary>
-          <p>Nel browser del dispositivo che stai usando, anche senza connessione. Per portarli su un altro computer o consegnarli all'insegnante usa <b>Condividi</b>: il programma sta tutto dentro il link o il QR.</p>
+          <summary>Dove finiscono i miei programmi?</summary>
+          <p>Restano salvati nel browser che stai usando. Per spostarli su un altro dispositivo o mandarli al prof usa <b>Condividi</b>: il programma sta tutto nel link o nel QR.</p>
         </details>
         <details>
           <summary>Funziona senza internet?</summary>
-          <p>Sì, dopo la prima apertura. Dal menu del browser puoi anche installarlo come app, con <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>
+          <p>Sì, dopo che l'hai aperto almeno una volta. Dal menu del browser puoi anche installarlo come app, con <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</p>
         </details>
         <details>
           <summary>Si può usare con la LIM?</summary>
-          <p>Sì: premi <kbd>L</kbd> o il pulsante della LIM in alto e tutto diventa grande. Il tema chiaro aiuta quando l'aula è luminosa.</p>
+          <p>Sì, premi <kbd>L</kbd> oppure il pulsante della LIM in alto. Se l'aula è molto luminosa conviene il tema chiaro.</p>
         </details>
         <details>
-          <summary>Posso fare macchine con più nastri?</summary>
-          <p>Sì. Una regola con 8 parti guida due nastri, con 11 ne guida tre: prima i simboli letti, poi quelli scritti, poi i movimenti. Negli esempi trovi la parola rovesciata con due nastri.</p>
+          <summary>Si possono fare macchine con più nastri?</summary>
+          <p>Sì. Una regola con 8 parti usa due nastri e una con 11 ne usa tre: prima si scrivono i simboli letti, poi quelli da scrivere, poi i movimenti. Tra gli esempi c'è una parola rovesciata con due nastri.</p>
         </details>
       </div>
     </div>
@@ -402,7 +398,7 @@
   <section class="final" aria-labelledby="finalTitle">
     <div class="wrap final-in">
       <div class="halt-node" aria-hidden="true"><span>FINE</span></div>
-      <h2 id="finalTitle">Qui la macchina si ferma.<br><span class="accent">Tu puoi cominciare.</span></h2>
+      <h2 id="finalTitle">Ora prova a scriverne una tu</h2>
       <a class="btn btn-primary btn-xl" href="app/">Apri TMS2<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <p class="steps-total" id="stepsTotal" aria-live="off"></p>
     </div>
@@ -416,14 +412,15 @@
         <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
         <span class="wordmark">TMS<b>2</b></span>
       </a>
-      <p>Turing Machine Simulator 2: il simulatore di macchine di Turing per la scuola.</p>
+      <p>Turing Machine Simulator 2, un simulatore di macchine di Turing per la scuola.</p>
+      <p class="footer-credit">Creato da <b>Denver Manalili</b> e <b>Davide Scozzi</b>.</p>
     </div>
     <nav class="footer-col" aria-label="Simulatore">
       <h4>Simulatore</h4>
       <a href="app/">Apri TMS2</a>
-      <a href="#prova">Provala qui</a>
+      <a href="#prova">Esempi</a>
       <a href="#viste">Le tre viste</a>
-      <a href="#classe">Per la classe</a>
+      <a href="#classe">In classe</a>
     </nav>
     <nav class="footer-col" aria-label="Progetto">
       <h4>Progetto</h4>
@@ -432,7 +429,7 @@
       <a href="https://github.com/Davisco8967/Turing-Machine-Simulator-2/blob/HEAD/THIRD_PARTY_NOTICES.md">Crediti e licenze</a>
     </nav>
     <div class="footer-col footer-sib">
-      <h4>Ti piace l'Assembly?</h4>
+      <h4>Dagli stessi autori</h4>
       <a class="sib" href="https://davisco8967.github.io/tasm2/"><b>TASM2</b><span>Il simulatore per l'Assembly 8086</span><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
   </div>

@@ -642,23 +642,6 @@
     });
   }
 
-  /* ---------- Numbers that count up ---------- */
-  function Stats() {
-    var nums = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-    if (!nums.length || reduce) { return; }
-    whenVisible(nums[0].closest('.stats'), function () {
-      var t0 = performance.now();
-      var D = 1500;
-      nums.forEach(function (n) { n.textContent = '0'; });
-      (function f(now) {
-        var k = clamp((now - t0) / D, 0, 1);
-        var e = 1 - Math.pow(1 - k, 4);
-        nums.forEach(function (n) { n.textContent = String(Math.round(Number(n.dataset.count) * e)); });
-        if (k < 1) { requestAnimationFrame(f); }
-      })(t0);
-    }, 0.3);
-  }
-
   /* ---------- Exercise: the test cases of "Somma binaria" ---------- */
   function Exercise() {
     var ex = TMS.exercises && TMS.exercises.byId('somma-binaria');
@@ -680,7 +663,7 @@
     sum.textContent = 'Premi Verifica';
     function done() {
       sum.classList.add('done');
-      sum.textContent = 'Tutti i casi superati: esercizio risolto';
+      sum.textContent = 'Tutti i casi passano: esercizio risolto';
     }
     if (reduce) { items.forEach(function (li) { li.classList.add('ok'); }); done(); return; }
     whenVisible(host, function () {
@@ -736,7 +719,7 @@
       if (totalSteps === shown || totalSteps === 0) { return; }
       shown = totalSteps;
       host.textContent = '';
-      host.appendChild(document.createTextNode('Mentre eri qui, le macchine di questa pagina hanno fatto '));
+      host.appendChild(document.createTextNode('Mentre eri su questa pagina, le macchine hanno fatto '));
       host.appendChild(el('b', null, fmt(totalSteps)));
       host.appendChild(document.createTextNode(totalSteps === 1 ? ' passo.' : ' passi.'));
     }, 500);
@@ -770,7 +753,6 @@
   safe(Anatomy);
   safe(Playground);
   safe(Views);
-  safe(Stats);
   safe(Exercise);
   safe(ErrorDemo);
   safe(Qr);
