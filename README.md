@@ -9,7 +9,7 @@ il diagramma degli stati che si accende mentre la macchina gira.
 Funziona nel browser, anche senza connessione, e non raccoglie dati: i
 programmi restano salvati nel browser di chi li scrive.
 
-Creato da **Denver Manalili** e **Davide Scozzi**.
+Creato da **Earl Denver Balitaan Manalili** e **Davide Scozzi**.
 
 ## Che cosa fa
 
@@ -115,7 +115,7 @@ sono elencati in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Licenza
 
-TMS2 è di Denver Manalili e Davide Scozzi ed è rilasciato con licenza MIT:
+TMS2 è di Earl Denver Balitaan Manalili e Davide Scozzi ed è rilasciato con licenza MIT:
 puoi usarlo, modificarlo e ridistribuirlo, anche a scuola, purché resti la nota
 di copyright. Il testo completo è in [LICENSE](LICENSE). I componenti di terze
 parti mantengono le loro licenze, elencate in
