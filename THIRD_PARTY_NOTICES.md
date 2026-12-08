@@ -1,6 +1,6 @@
 # Componenti di terze parti
 
-TMS2 include o si basa sui seguenti componenti. I testi completi delle licenze sono nei file indicati.
+TMS2 è rilasciato con licenza MIT (vedi `LICENSE`). Include o si basa sui seguenti componenti, che mantengono le loro licenze; i testi completi sono nei file indicati.
 
 | Componente | Uso in TMS2 | Licenza | File |
 | --- | --- | --- | --- |

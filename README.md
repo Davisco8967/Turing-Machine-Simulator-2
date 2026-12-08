@@ -112,3 +112,11 @@ usa più programmi.
 La sintassi e il comportamento delle quintuple seguono **JSTMSimulator** di
 Vittorio Gambaletta (licenza MIT). Caratteri, libreria QR e relative licenze
 sono elencati in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Licenza
+
+TMS2 è di Denver Manalili e Davide Scozzi ed è rilasciato con licenza MIT:
+puoi usarlo, modificarlo e ridistribuirlo, anche a scuola, purché resti la nota
+di copyright. Il testo completo è in [LICENSE](LICENSE). I componenti di terze
+parti mantengono le loro licenze, elencate in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
