@@ -7,6 +7,7 @@
   'use strict';
   var TMS = root.TMS = root.TMS || {};
 
+  var T = TMS.T || function (s) { return s; };
   function t(input, expected) { return { input: input, expected: expected }; }
 
   var list = [
@@ -152,8 +153,15 @@
     }
   ];
 
+  // English pages (i18n.js): every text of the exercises in English.
+  if (TMS.lang === 'en' && TMS.T) {
+    list.forEach(function (ex) {
+      ['title', 'summary', 'text', 'hint'].forEach(function (k) { if (ex[k]) { ex[k] = TMS.T(ex[k]); } });
+    });
+  }
+
   TMS.exercises = {
-    levels: { 1: 'Primi passi', 2: 'Numeri e parole', 3: 'Sfide da gara' },
+    levels: { 1: T('Primi passi'), 2: T('Numeri e parole'), 3: T('Sfide da gara') },
     list: list,
     byId: function (id) { return list.find(function (e) { return e.id === id; }) || null; }
   };

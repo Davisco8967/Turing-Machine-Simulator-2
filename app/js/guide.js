@@ -248,5 +248,14 @@
     host.appendChild(box);
   }
 
+  // English pages (i18n.js): the whole guide in English.
+  if (TMS.lang === 'en' && TMS.T) {
+    sections.forEach(function (sec) {
+      sec.title = TMS.T(sec.title);
+      sec.html = TMS.T(sec.html);
+      (sec.tries || []).forEach(function (t) { t.label = TMS.T(t.label); t.code = TMS.code(t.code); });
+    });
+  }
+
   TMS.guide = { sections: sections, render: render };
 })();

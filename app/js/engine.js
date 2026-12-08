@@ -27,6 +27,12 @@
 }(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  // Texts in the language of the page (i18n.js); in Node they stay in Italian.
+  var T = (typeof self !== 'undefined' && self.TMS && self.TMS.T) || function (s) {
+    for (var i = 1; i < arguments.length; i++) { s = s.split('{' + (i - 1) + '}').join(String(arguments[i])); }
+    return s;
+  };
+
   /* Character order used by ranges (A..Z) and negated classes ([^...]):
      copied verbatim from the official simulator, quirks included. */
   var ALPHABET = '!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^-{|}';
@@ -41,24 +47,24 @@
   var MAX_TAPES = 6;
   var MOVE_VALUE = { '<': -1, '>': 1, ' ': 0 };
 
-  var PART_NAMES = ['lo stato di partenza', 'il simbolo da leggere', 'il nuovo stato', 'il simbolo da scrivere', 'il movimento'];
+  var PART_NAMES = [T('lo stato di partenza'), T('il simbolo da leggere'), T('il nuovo stato'), T('il simbolo da scrivere'), T('il movimento')];
 
   var MESSAGES = {
-    EXPECTED_COMMA: ['Manca la «,» fra le parti della quintupla', 'Una quintupla ha 5 parti separate da virgole: (stato, simbolo letto, nuovo stato, simbolo scritto, movimento). Per usare , ( ) come simboli scrivili così: \\, \\( \\)'],
-    EXPECTED_END_OF_RULE: ['Manca la «)» che chiude la quintupla', 'Ogni quintupla si chiude con «)» sulla stessa riga, subito dopo il movimento.'],
-    EMPTY_0: ['Manca lo stato di partenza', 'È la prima parte della quintupla: per esempio 0 in (0, 1, 1, 0, >).'],
-    EMPTY_1: ['Manca il simbolo da leggere', 'È la seconda parte della quintupla. Per indicare la cella vuota scrivi -'],
-    EMPTY_2: ['Manca il nuovo stato', 'È la terza parte: lo stato in cui passa la macchina dopo il passo.'],
-    EMPTY_3: ['Manca il simbolo da scrivere', 'È la quarta parte. Per svuotare la cella scrivi -'],
-    EMPTY_4: ['Manca il movimento', 'L\'ultima parte è il movimento: < (sinistra), > (destra) oppure - (resta ferma).'],
-    WRONG_MOVEMENT: ['Movimento non valido', 'Il movimento può essere solo < (sinistra), > (destra) oppure - (resta ferma).'],
-    EMPTY_CLASS: ['Classe di caratteri vuota', 'Fra le parentesi della classe deve esserci almeno un simbolo, ad esempio [01].'],
-    CLASS_LENGTH: ['Classi di caratteri di lunghezza diversa', 'Le classi dello stesso tipo, [ ] oppure { }, si abbinano carattere per carattere: devono avere lo stesso numero di simboli. Per combinare tutte le coppie usa un tipo diverso.'],
-    CLASS_OPEN: ['Classe di caratteri non chiusa', 'Chiudi la classe con la parentesi giusta: [ ... ] oppure { ... }.'],
-    BAD_CLASS: ['Classe di caratteri scritta male', 'Nei simboli la classe occupa tutta la parte, ad esempio [ABC]; negli stati può avere un prefisso e un suffisso, ad esempio Q[123]. Il ^ va subito dopo la parentesi.'],
-    UNEXPECTED: ['Testo fuori da una quintupla', 'Su ogni riga puoi scrivere quintuple fra parentesi ( ... ) e commenti che iniziano con #.'],
-    TAPES_MISMATCH: ['Numero di nastri diverso', 'Tutte le regole devono usare lo stesso numero di nastri.'],
-    TOO_MANY_TAPES: ['Troppi nastri', 'TMS2 gestisce al massimo ' + MAX_TAPES + ' nastri.']
+    EXPECTED_COMMA: [T('Manca la «,» fra le parti della quintupla'), T('Una quintupla ha 5 parti separate da virgole: (stato, simbolo letto, nuovo stato, simbolo scritto, movimento). Per usare , ( ) come simboli scrivili così: \\, \\( \\)')],
+    EXPECTED_END_OF_RULE: [T('Manca la «)» che chiude la quintupla'), T('Ogni quintupla si chiude con «)» sulla stessa riga, subito dopo il movimento.')],
+    EMPTY_0: [T('Manca lo stato di partenza'), T('È la prima parte della quintupla: per esempio 0 in (0, 1, 1, 0, >).')],
+    EMPTY_1: [T('Manca il simbolo da leggere'), T('È la seconda parte della quintupla. Per indicare la cella vuota scrivi -')],
+    EMPTY_2: [T('Manca il nuovo stato'), T('È la terza parte: lo stato in cui passa la macchina dopo il passo.')],
+    EMPTY_3: [T('Manca il simbolo da scrivere'), T('È la quarta parte. Per svuotare la cella scrivi -')],
+    EMPTY_4: [T('Manca il movimento'), T('L\'ultima parte è il movimento: < (sinistra), > (destra) oppure - (resta ferma).')],
+    WRONG_MOVEMENT: [T('Movimento non valido'), T('Il movimento può essere solo < (sinistra), > (destra) oppure - (resta ferma).')],
+    EMPTY_CLASS: [T('Classe di caratteri vuota'), T('Fra le parentesi della classe deve esserci almeno un simbolo, ad esempio [01].')],
+    CLASS_LENGTH: [T('Classi di caratteri di lunghezza diversa'), T('Le classi dello stesso tipo, [ ] oppure { }, si abbinano carattere per carattere: devono avere lo stesso numero di simboli. Per combinare tutte le coppie usa un tipo diverso.')],
+    CLASS_OPEN: [T('Classe di caratteri non chiusa'), T('Chiudi la classe con la parentesi giusta: [ ... ] oppure { ... }.')],
+    BAD_CLASS: [T('Classe di caratteri scritta male'), T('Nei simboli la classe occupa tutta la parte, ad esempio [ABC]; negli stati può avere un prefisso e un suffisso, ad esempio Q[123]. Il ^ va subito dopo la parentesi.')],
+    UNEXPECTED: [T('Testo fuori da una quintupla'), T('Su ogni riga puoi scrivere quintuple fra parentesi ( ... ) e commenti che iniziano con #.')],
+    TAPES_MISMATCH: [T('Numero di nastri diverso'), T('Tutte le regole devono usare lo stesso numero di nastri.')],
+    TOO_MANY_TAPES: [T('Troppi nastri'), T('TMS2 gestisce al massimo {0} nastri.', MAX_TAPES)]
   };
 
   function ParseError(code, from, to, extra) {
@@ -210,8 +216,8 @@
           if (i <= j) {
             for (; i <= j; i++) { outarray.push(prefix + alphabet.charAt(i) + suffix); }
           } else {
-            warn('warning', currentLine, span.from, span.to, 'Intervallo al contrario',
-              'Il simulatore della scuola non accetta intervalli decrescenti come «' + startchar + '..' + stopchar + '»: scrivi i caratteri per esteso, per esempio 9876543210 invece di 9..0.', { code: 'DESC_RANGE' });
+            warn('warning', currentLine, span.from, span.to, T('Intervallo al contrario'),
+              T('Il simulatore della scuola non accetta intervalli decrescenti come «{0}»: scrivi i caratteri per esteso, per esempio 9876543210 invece di 9..0.', startchar + '..' + stopchar), { code: 'DESC_RANGE' });
             for (; i >= j; i--) { outarray.push(prefix + alphabet.charAt(i) + suffix); }
           }
         } else {
@@ -356,8 +362,8 @@
         if (rules[prev].source !== src && !overrideSeen[tag]) {
           overrideSeen[tag] = true;
           var sr = sourceRules[src];
-          warn('warning', lineNo, sr.from, sr.to, 'Regola ripetuta: vale questa',
-            'Anche la riga ' + (prevLine + 1) + ' dice cosa fare nello stato «' + showState(state) + '» leggendo «' + reads.map(showSymbol).join(', ') + '». Il simulatore usa l\'ultima regola scritta e ignora l\'altra.', { code: 'OVERRIDE', other: prevLine });
+          warn('warning', lineNo, sr.from, sr.to, T('Regola ripetuta: vale questa'),
+            T('Anche la riga {0} dice cosa fare nello stato «{1}» leggendo «{2}». Il simulatore usa l\'ultima regola scritta e ignora l\'altra.', prevLine + 1, showState(state), reads.map(showSymbol).join(', ')), { code: 'OVERRIDE', other: prevLine });
         }
       }
       keyToRule.set(key, idx);
@@ -398,26 +404,26 @@
     }
 
     function report(e) {
-      var msg = MESSAGES[e.code] || ['Errore nella quintupla', ''];
+      var msg = MESSAGES[e.code] || [T('Errore nella quintupla'), ''];
       var title = msg[0];
       var hint = msg[1];
       var x = e.extra || {};
       if (e.code === 'WRONG_MOVEMENT') {
         var f = x.found;
-        title = 'Movimento non valido: «' + (f === ' ' ? '-' : f) + '»';
+        title = T('Movimento non valido: «{0}»', f === ' ' ? '-' : f);
         if (/^[RDLSN]$/.test(f)) {
-          hint = 'Qui il movimento si scrive con un simbolo, non con una lettera: < per sinistra, > per destra, - per restare ferma.';
+          hint = T('Qui il movimento si scrive con un simbolo, non con una lettera: < per sinistra, > per destra, - per restare ferma.');
         }
       } else if (e.code === 'CLASS_LENGTH') {
-        title = 'Classi di lunghezza diversa (' + x.expected + ' e ' + x.found + ' simboli)';
+        title = T('Classi di lunghezza diversa ({0} e {1} simboli)', x.expected, x.found);
       } else if (e.code === 'TAPES_MISMATCH') {
-        title = 'Questa regola usa ' + x.found + ' nastri, le precedenti ' + x.expected;
+        title = T('Questa regola usa {0} nastri, le precedenti {1}', x.found, x.expected);
       } else if (e.code === 'UNEXPECTED') {
-        title = 'Testo fuori da una quintupla: «' + x.found + '»';
+        title = T('Testo fuori da una quintupla: «{0}»', x.found);
       }
       if ((/^EMPTY_\d$/.test(e.code) || e.code === 'EXPECTED_COMMA' || e.code === 'EXPECTED_END_OF_RULE') && e.parts > 0 && e.parts !== 5 && !(e.parts >= 8 && (e.parts - 2) % 3 === 0)) {
-        title = 'La quintupla ha ' + e.parts + (e.parts === 1 ? ' parte' : ' parti') + ' invece di 5';
-        hint = 'Servono 5 parti separate da virgole: (stato, simbolo letto, nuovo stato, simbolo scritto, movimento). Per la cella vuota scrivi -';
+        title = e.parts === 1 ? T('La quintupla ha 1 parte invece di 5') : T('La quintupla ha {0} parti invece di 5', e.parts);
+        hint = T('Servono 5 parti separate da virgole: (stato, simbolo letto, nuovo stato, simbolo scritto, movimento). Per la cella vuota scrivi -');
       }
       var from = Math.max(0, Math.min(e.from, n));
       var to = Math.max(from, Math.min(e.to, n));
@@ -531,8 +537,8 @@
     p.ok = p.errors.length === 0;
 
     if (p.ok && active.length > 0 && !outgoing.has(INITIAL_STATE)) {
-      p.warnings.push({ severity: 'warning', code: 'NO_INITIAL', line: -1, from: 0, to: 0, title: 'Nessuna regola parte dallo stato 0',
-        hint: 'La macchina parte sempre dallo stato 0: senza una regola come (0, ..., ..., ..., ...) si ferma subito.' });
+      p.warnings.push({ severity: 'warning', code: 'NO_INITIAL', line: -1, from: 0, to: 0, title: T('Nessuna regola parte dallo stato 0'),
+        hint: T('La macchina parte sempre dallo stato 0: senza una regola come (0, ..., ..., ..., ...) si ferma subito.') });
     }
     if (p.ok) {
       var seenLines = Object.create(null);
@@ -541,14 +547,14 @@
         if (!reach.has(ru.state) && !seenLines[ru.line] && outgoing.has(INITIAL_STATE)) {
           seenLines[ru.line] = true;
           var srx = p.sourceRules[ru.source];
-          p.warnings.push({ severity: 'info', code: 'UNREACHABLE', line: ru.line, from: srx.from, to: srx.to, title: 'Stato mai raggiunto: «' + showState(ru.state) + '»',
-            hint: 'Partendo dallo stato 0 nessuna regola porta in «' + showState(ru.state) + '»: questa regola non verrà mai usata.' });
+          p.warnings.push({ severity: 'info', code: 'UNREACHABLE', line: ru.line, from: srx.from, to: srx.to, title: T('Stato mai raggiunto: «{0}»', showState(ru.state)),
+            hint: T('Partendo dallo stato 0 nessuna regola porta in «{0}»: questa regola non verrà mai usata.', showState(ru.state)) });
         }
       }
     }
     if (p.tapes > 1 && p.ok) {
-      p.warnings.push({ severity: 'info', code: 'MULTITAPE', line: -1, from: 0, to: 0, title: 'Macchina a ' + p.tapes + ' nastri',
-        hint: 'Le macchine a più nastri sono un\'estensione di TMS2: il simulatore della scuola accetta solo le quintuple a un nastro.' });
+      p.warnings.push({ severity: 'info', code: 'MULTITAPE', line: -1, from: 0, to: 0, title: T('Macchina a {0} nastri', p.tapes),
+        hint: T('Le macchine a più nastri sono un\'estensione di TMS2: il simulatore della scuola accetta solo le quintuple a un nastro.') });
     }
     p.warnings.sort(function (a, b) { return a.line - b.line; });
 
@@ -716,7 +722,7 @@
      "view" follows the step shown on screen. */
   function Run(program, inputs, options) {
     options = options || {};
-    if (!program.runtime) { throw new Error('Il programma contiene errori'); }
+    if (!program.runtime) { throw new Error(T('Il programma contiene errori')); }
     this.program = program;
     this.rt = program.runtime;
     var cs = program.caseSensitive;

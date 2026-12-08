@@ -147,6 +147,8 @@ h3 { font-size: clamp(20px, 1.9vw, 25px); font-weight: 600; line-height: 1.15; l
 .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 14.5px; font-weight: 500; padding: 8px 12px; border-radius: 10px; transition: color .2s, background .2s; }
 .nav-links a:hover { color: var(--ink); background: rgba(150, 255, 205, .06); }
 .nav .btn { margin-left: 8px; }
+.nav-lang { display: inline-flex; align-items: center; justify-content: center; height: 34px; min-width: 44px; padding: 0 11px; border-radius: 10px; border: 1px solid var(--line-2); color: var(--ink-2); font: 600 12px/1 var(--font-code); letter-spacing: .08em; text-decoration: none; transition: color .2s, background .2s, border-color .2s; }
+.nav-lang:hover, .nav-lang:focus-visible { color: var(--ink); background: rgba(150, 255, 205, .06); border-color: var(--line-3); }
 .ptape { position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; display: flex; gap: 2px; padding: 0 2px; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .nav.scrolled .ptape { opacity: 1; }
 .ptape i { flex: 1; border-radius: 1px; background: rgba(150, 255, 205, .06); transition: background .25s; }
@@ -573,7 +575,9 @@ html.js [data-reveal].in { opacity: 1; transform: none; }
 @media (max-width: 1100px) {
   :root { --cell: 58px; }
   .nav-links { display: none; }
+  .nav-lang { margin-left: auto; }
   .nav .btn { margin-left: auto; }
+  .nav .nav-lang + .btn { margin-left: 8px; }
   .callout { position: static; max-width: none; opacity: 1; transform: none; }
   .callout::before { display: none; }
   .shot-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

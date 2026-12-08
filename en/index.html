@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TMS2 · Turing Machine Simulator 2</title>
+<meta name="description" content="TMS2 is a Turing machine simulator for school. Write the quintuples, follow the machine on the tape one step at a time and watch the state diagram. Free, in the browser and on your phone.">
+<meta name="theme-color" content="#050B08">
+<meta property="og:title" content="TMS2 · Turing Machine Simulator 2">
+<meta property="og:description" content="A Turing machine simulator for school, by Earl Denver Balitaan Manalili and Davide Scozzi.">
+<meta property="og:image" content="https://davisco8967.github.io/Turing-Machine-Simulator-2/assets/img/app-run.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://davisco8967.github.io/Turing-Machine-Simulator-2/en/">
+<link rel="canonical" href="https://davisco8967.github.io/Turing-Machine-Simulator-2/en/">
+<link rel="alternate" hreflang="it" href="https://davisco8967.github.io/Turing-Machine-Simulator-2/">
+<link rel="alternate" hreflang="en" href="https://davisco8967.github.io/Turing-Machine-Simulator-2/en/">
+<link rel="alternate" hreflang="x-default" href="https://davisco8967.github.io/Turing-Machine-Simulator-2/">
+<link rel="icon" type="image/svg+xml" href="../app/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../app/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../app/icons/apple-touch-icon.png">
+<link rel="preload" href="../app/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../app/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../app/fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/landing.css">
+<script>
+  /* Links shared before the landing page existed pointed here: send them to the simulator. */
+  if (/[#&](p|e)=/.test(location.hash)) { location.replace((document.documentElement.lang === 'en' ? '../app/' : 'app/') + location.search + location.hash); }
+  document.documentElement.className += ' js';
+</script>
+<script data-lang-pref data-alt-lang="it" data-alt="../">
+  /* Language: the page remembers IT or EN, chosen with the switch in the menu (shared with the M&S sites). */
+  (function (s) {
+    try {
+      var want = localStorage.getItem('ms-lang');
+      if (want && want === s.getAttribute('data-alt-lang')) { location.replace(s.getAttribute('data-alt') + location.hash); }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-lang-switch]');
+        if (a) { localStorage.setItem('ms-lang', a.getAttribute('hreflang')); }
+      });
+    } catch (e) {}
+  })(document.currentScript);
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BFFB8"/><stop offset="1" stop-color="#0DBF74"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="9" fill="url(#logoG)"/>
+      <rect x="3.5" y="16" width="7" height="10" rx="2" fill="#03140C" opacity=".3"/>
+      <rect x="12.5" y="16" width="7" height="10" rx="2" fill="#03140C"/>
+      <rect x="21.5" y="16" width="7" height="10" rx="2" fill="#03140C" opacity=".3"/>
+      <path d="M11.5 6.5h9L16 12.5z" fill="#03140C"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.5v13M16 5.5v13"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="M6 5.5v13l9-6.5z" fill="currentColor" stroke="none"/><path d="M18 5.5v13"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4.2h4.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v4.5a.5.5 0 0 1-.5.5h-12a.5.5 0 0 1-.5-.5v-12a.5.5 0 0 1 .5-.5H10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13M7 13l5 5 5-5"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.6 1 2.6 0 3.7-2.3 4.5-4.4 4.7.3.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="TMS2, top of the page">
+      <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="wordmark">TMS<b>2</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#quintupla">How it works</a>
+      <a href="#prova">Examples</a>
+      <a href="#viste">Views</a>
+      <a href="#classe">In class</a>
+      <a href="#autori">About us</a>
+      <a href="#domande">FAQ</a>
+    </nav>
+    <a class="nav-lang" translate="no" data-lang-switch href="../" hreflang="it" lang="it" aria-label="Versione italiana">IT</a>
+    <a class="btn btn-primary btn-sm" href="../app/?lang=en">Open TMS2<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="ptape" id="ptape" aria-hidden="true"></div>
+</header>
+
+<main id="contenuto">
+
+  <!-- HERO: a real machine counts in binary; its history rises behind the title. -->
+  <section class="hero" id="top">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-copy">
+      <p class="eyebrow eyebrow-chip"><span class="dot"></span>Turing Machine Simulator 2</p>
+      <h1 class="hero-title"><span class="line">Turing machines,</span><span class="line accent">one step at a time.</span></h1>
+      <p class="lead">TMS2 is a Turing machine simulator made for school. Write the quintuples the way you write them in class, press play and follow the machine on the tape. Every step is explained in plain words and you can always go back.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="../app/?lang=en">Open the simulator<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#quintupla">How it works</a>
+      </div>
+      <a class="byline" href="#autori">
+        <span class="avatars" aria-hidden="true"><span class="av av-denver">DM</span><span class="av av-davide">DS</span></span>
+        <span>Made by <b>Earl Denver Balitaan Manalili</b> and <b>Davide Scozzi</b></span>
+      </a>
+    </div>
+    <div class="hero-machine">
+      <div class="wrap hero-bar">
+        <p class="hero-narr" id="heroNarr" aria-hidden="true"></p>
+        <div class="hero-ctl">
+          <span class="hero-count" id="heroCount"></span>
+          <div class="seg" role="group" aria-label="Machine speed">
+            <button type="button" data-speed="0" aria-pressed="true">Slow</button>
+            <button type="button" data-speed="1" aria-pressed="false">Fast</button>
+            <button type="button" data-speed="2" aria-pressed="false">Turbo</button>
+          </div>
+          <button class="icon-btn" type="button" id="heroPlay" aria-label="Pause the machine"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button>
+        </div>
+      </div>
+      <div class="wrap"><p class="hero-note">The machine above is real: five quintuples that count in binary and never stop. Every row that rises is a step already taken.</p></div>
+    </div>
+  </section>
+
+  <!-- Rules ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>(0, 1, 0, 0, &lt;)</span><span>(0, 0, R, 1, &gt;)</span><span>(0, -, R, 1, &gt;)</span><span>(R, [01], R, [01], &gt;)</span><span>(R, -, 0, -, &lt;)</span><span>(haA, -, cfrA, -, &lt;)</span><span>(0, [A..Z], -, 0, -, [A..Z], &gt;, &gt;)</span><span>(torna, -, 0, -, &gt;)</span><span>(1, 0, fine, 1, -)</span><span>(C, 1, 0, 1, &lt;)</span>
+      <span>(0, 1, 0, 0, &lt;)</span><span>(0, 0, R, 1, &gt;)</span><span>(0, -, R, 1, &gt;)</span><span>(R, [01], R, [01], &gt;)</span><span>(R, -, 0, -, &lt;)</span><span>(haA, -, cfrA, -, &lt;)</span><span>(0, [A..Z], -, 0, -, [A..Z], &gt;, &gt;)</span><span>(torna, -, 0, -, &gt;)</span><span>(1, 0, fine, 1, -)</span><span>(C, 1, 0, 1, &lt;)</span>
+    </div>
+  </div>
+
+  <!-- PRODUCT SHOT -->
+  <section class="section product" id="tms2" aria-labelledby="productTitle">
+    <div class="wrap">
+      <header class="head center" data-reveal>
+        <p class="eyebrow">The simulator</p>
+        <h2 id="productTitle">Code, tape and diagram together</h2>
+        <p>On the left you write the quintuples, on the right is the machine. Below you find the state diagram, the table and the trace, which update while the machine works.</p>
+      </header>
+      <div class="shot-stage">
+        <figure class="window shot-tilt">
+          <img src="../assets/img/app-run.webp" alt="TMS2 running the palindrome: on the left the quintuples with the current rule highlighted, on the right the tape with the head, the step explained, the controls and the state diagram with the current state lit." width="2400" height="1500" loading="lazy">
+        </figure>
+        <span class="callout c1"><b>Coloured code</b>The rule about to be used is highlighted.</span>
+        <span class="callout c2"><b>The step explained</b>What the head reads, what it writes and where it goes.</span>
+        <span class="callout c3"><b>Forwards and backwards</b>With the time bar and 11 speeds.</span>
+        <span class="callout c4"><b>State diagram</b>The state the machine is in lights up.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANATOMY OF A QUINTUPLE (scroll-driven) -->
+  <section class="anatomy" id="quintupla" aria-labelledby="anatomyTitle">
+    <div class="anatomy-sticky">
+      <div class="wrap anatomy-in">
+        <header class="head center">
+          <p class="eyebrow">How it works</p>
+          <h2 id="anatomyTitle">How to read a quintuple</h2>
+        </header>
+        <p class="sr-only">The example quintuple is (0, A, 1, B, &gt;).</p>
+        <div class="quint" id="quint" aria-hidden="true">
+          <span class="qp">(</span><span class="qx t-state" data-k="1">0<i>state</i></span><span class="qp">,</span><span class="qx t-sym" data-k="2">A<i>reads</i></span><span class="qp">,</span><span class="qx t-state" data-k="3">1<i>new state</i></span><span class="qp">,</span><span class="qx t-sym" data-k="4">B<i>writes</i></span><span class="qp">,</span><span class="qx t-move" data-k="5">&gt;<i>moves</i></span><span class="qp">)</span>
+        </div>
+        <div class="mini" id="mini" aria-hidden="true">
+          <div class="mini-tape">
+            <span class="mc"></span><span class="mc"></span><span class="mc mc-a"><b class="g1">A</b><b class="g2">B</b></span><span class="mc">C</span><span class="mc"></span><span class="mc"></span>
+          </div>
+          <div class="mini-head"><span class="mini-state">state <b class="s0">0</b><b class="s1">1</b></span></div>
+        </div>
+        <div class="captions" id="captions">
+          <p data-k="0">A Turing machine has a tape divided into cells and a head that reads one cell at a time. What it has to do is decided by the rules, written as quintuples.</p>
+          <p data-k="1">The first value is the state the machine is in. At the start it is always 0.</p>
+          <p data-k="2">Then comes the symbol the head is reading, here an A. The rule only applies if state and symbol match.</p>
+          <p data-k="3">The third is the state the machine moves to, in this case from 0 to 1.</p>
+          <p data-k="4">The fourth is the symbol to write in place of the one read: the A becomes a B.</p>
+          <p data-k="5">The last one says where the head goes: <code>&gt;</code> right, <code>&lt;</code> left, <code>-</code> stays where it is.</p>
+          <p data-k="6">Now the machine looks for a rule for state 1 with the symbol C, and so on. If it finds none, it stops.</p>
+        </div>
+        <ol class="an-dots" id="anDots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYGROUND -->
+  <section class="section play" id="prova" aria-labelledby="provaTitle">
+    <div class="wrap">
+      <header class="head center" data-reveal>
+        <p class="eyebrow">Examples</p>
+        <h2 id="provaTitle">Try a few examples</h2>
+        <p>These are some of the examples you find in TMS2, and they run right here on the page. You can change what is on the tape, press play or open them in the simulator.</p>
+      </header>
+      <div class="pg" id="pg" data-reveal>
+        <div class="pg-chips" id="pgChips" role="group" aria-label="Choose the machine"></div>
+        <div class="pg-grid">
+          <div class="card pg-code">
+            <div class="card-bar"><span class="pg-file" id="pgFile"></span><span class="pg-stats" id="pgStats"></span></div>
+            <ol class="pg-lines" id="pgLines"></ol>
+          </div>
+          <div class="card pg-machine">
+            <p class="pg-desc" id="pgDesc"></p>
+            <label class="pg-input">
+              <span class="pg-input-lbl">Tape</span>
+              <input type="text" id="pgInput" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-label="Initial content of the tape">
+            </label>
+            <div class="pg-tape" id="pgTape" aria-hidden="true">
+              <div class="pg-strip" id="pgStrip"></div>
+              <div class="pg-head"><span class="pg-state">state <b id="pgState">0</b></span></div>
+            </div>
+            <p class="narr" id="pgNarr" aria-live="polite"></p>
+            <div class="pg-time"><div class="pg-bar"><i id="pgBar"></i></div><span id="pgSteps">0 / 0</span></div>
+            <div class="pg-ctl">
+              <button class="icon-btn" type="button" id="pgReset" aria-label="Restart"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg></button>
+              <button class="icon-btn play-btn" type="button" id="pgPlay" aria-label="Run"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></button>
+              <button class="icon-btn" type="button" id="pgStep" aria-label="One step forward"><svg class="ic" aria-hidden="true"><use href="#i-step"/></svg></button>
+              <a class="btn btn-ghost btn-sm pg-open" id="pgOpen" href="../app/?lang=en">Open in TMS2<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRY THIS: the biggest example, a six-tape calculator -->
+  <section class="section try-sec" id="da-provare" aria-labelledby="tryTitle">
+    <div class="wrap">
+      <header class="head center" data-reveal>
+        <p class="eyebrow">Try this</p>
+        <h2 id="tryTitle">A calculator made only of rules</h2>
+        <p>Among the examples there is a huge machine. It adds, subtracts, multiplies, and computes powers and factorials with numbers as long as you like, digit by digit, the way you would on paper. Pick a sum and watch it work.</p>
+      </header>
+      <div class="try" data-reveal>
+        <div class="card try-machine">
+          <div class="try-stats"><span>6 tapes</span><span>63 states</span><span>2174 rules</span></div>
+          <ul class="try-tapes">
+            <li><b>N1</b>the sum and, at the end, the result</li>
+            <li><b>N2</b>A, the number to add</li>
+            <li><b>N3</b>B, the digits of the multiplier</li>
+            <li><b>N4</b>R, the result as it grows</li>
+            <li><b>N5</b>how many more times to add A</li>
+            <li><b>N6</b>the counter of powers and factorials</li>
+          </ul>
+          <p class="try-lbl">One rule, twenty parts</p>
+          <pre class="try-rule" tabindex="0" aria-label="A rule of the calculator"><span class="s">(0</span>, [1..9], -, -, -, -, -,  <span class="s">digits</span>,
+ <span class="w">[1..9], [1..9], -, -, -, [1..9]</span>,
+ <span class="m">&gt;, &gt;, -, -, -, &gt;</span>)</pre>
+          <p class="try-small">Reads the first digit of the sum, copies it to N2 and N6 and moves three heads. The square brackets make nine rules in one.</p>
+        </div>
+        <div class="try-ops">
+          <a class="try-op" href="../app/?lang=en#esempio=calcolatrice&amp;nastro=2%5E100">
+            <span class="try-k">A power</span>
+            <code class="try-in">2^100</code>
+            <span class="try-out">= 1267650600228229401496703205376</span>
+            <span class="try-meta">14,132 steps<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+          <a class="try-op" href="../app/?lang=en#esempio=calcolatrice&amp;nastro=30!">
+            <span class="try-k">A factorial</span>
+            <code class="try-in">30!</code>
+            <span class="try-out">= 265252859812191058636308480000000</span>
+            <span class="try-meta">8,889 steps<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+          <a class="try-op" href="../app/?lang=en#esempio=calcolatrice&amp;nastro=123456789*987654321">
+            <span class="try-k">Nine digits times nine</span>
+            <code class="try-in">123456789*987654321</code>
+            <span class="try-out">= 121932631112635269</span>
+            <span class="try-meta">1,564 steps<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+          <a class="try-op" href="../app/?lang=en#esempio=calcolatrice&amp;nastro=12345679*81">
+            <span class="try-k">A curious trick</span>
+            <code class="try-in">12345679*81</code>
+            <span class="try-out">= 999999999</span>
+            <span class="try-meta">245 steps<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+          <a class="try-op" href="../app/?lang=en#esempio=calcolatrice&amp;nastro=5-12">
+            <span class="try-k">Below zero too</span>
+            <code class="try-in">5-12</code>
+            <span class="try-out">= -7</span>
+            <span class="try-meta">15 steps<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+          <a class="try-op" href="../app/?lang=en#esempio=calcolatrice&amp;nastro=100!">
+            <span class="try-k">The challenge</span>
+            <code class="try-in">100!</code>
+            <span class="try-out">= 9332621544394415268169923885626670049071596826438…</span>
+            <span class="try-meta">158 digits, 167,697 steps<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <p class="try-note">It opens in TMS2 with the sum already on the first tape: press <b>Run</b>, or the <kbd>End</kbd> key to jump to the result. Then write your own, without spaces: <code>+</code> <code>-</code> <code>*</code> <code>^</code> <code>!</code>.</p>
+    </div>
+  </section>
+
+  <!-- THREE VIEWS -->
+  <section class="section views" id="viste" aria-labelledby="visteTitle">
+    <div class="wrap">
+      <header class="head center" data-reveal>
+        <p class="eyebrow">Three views</p>
+        <h2 id="visteTitle">Diagram, table and trace</h2>
+        <p>Three ways of looking at the same machine. They update at every step, so you can use whichever suits you best.</p>
+      </header>
+      <div class="vw" data-reveal>
+        <div class="vw-tabs" role="tablist" aria-label="Views">
+          <button type="button" role="tab" id="vt0" aria-controls="vp0" aria-selected="true"><span class="n">01</span>Diagram</button>
+          <button type="button" role="tab" id="vt1" aria-controls="vp1" aria-selected="false" tabindex="-1"><span class="n">02</span>Table</button>
+          <button type="button" role="tab" id="vt2" aria-controls="vp2" aria-selected="false" tabindex="-1"><span class="n">03</span>Trace</button>
+        </div>
+        <div class="vw-panels">
+          <div class="vw-panel is-active" role="tabpanel" id="vp0" aria-labelledby="vt0">
+            <figure class="window"><img src="../assets/img/view-diagram.webp" alt="The state diagram of the palindrome: the TORNA state is lit in green and the last arrow taken is dashed in pink." width="2000" height="856" loading="lazy"></figure>
+            <p>Each state is a circle and each rule is an arrow. The current state is green and the last arrow used turns pink. You can move the states and draw new arrows, and the code updates by itself.</p>
+          </div>
+          <div class="vw-panel" role="tabpanel" id="vp1" aria-labelledby="vt1" hidden>
+            <figure class="window"><img src="../assets/img/view-table.webp" alt="The transition table: one row per state, one column per symbol; the row of the current state and the column of the symbol read are highlighted." width="2000" height="856" loading="lazy"></figure>
+            <p>There is a row for each state and a column for each symbol. Each cell tells you what the machine does, and where the cell is empty the machine stops. Click a cell to add or change a rule.</p>
+          </div>
+          <div class="vw-panel" role="tabpanel" id="vp2" aria-labelledby="vt2" hidden>
+            <figure class="window"><img src="../assets/img/view-trace.webp" alt="The trace of sorting 0s and 1s: each row is a step, the cells are coloured by symbol and a pink zig-zag line follows the head." width="2000" height="856" loading="lazy"></figure>
+            <p>It shows the whole run in a single picture. Each row is a step and the pink line follows the head. Click a row to go back to that step.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR THE CLASSROOM -->
+  <section class="section classe" id="classe" aria-labelledby="classeTitle">
+    <div class="wrap">
+      <header class="head center" data-reveal>
+        <p class="eyebrow">In class</p>
+        <h2 id="classeTitle">Made for school</h2>
+        <p>We designed it around how school works: exercises to check, the interactive whiteboard and programs to pass to classmates.</p>
+      </header>
+      <div class="bento">
+        <article class="tile tile-ex" data-reveal>
+          <div class="tile-copy">
+            <p class="kicker">Exercises</p>
+            <h3>14 exercises with automatic checking</h3>
+            <p>You start from «All B», where every A becomes B, and work up to binary addition. When you press Check, TMS2 tries your solution on every case and tells you which ones fail. If you are stuck you can ask for a hint.</p>
+          </div>
+          <div class="ex-card" id="exCard" aria-label="Example check of the Binary addition exercise">
+            <div class="ex-head"><span>Binary addition</span><span class="lvl">Level 3</span></div>
+            <ol class="ex-list" id="exList"></ol>
+            <div class="ex-sum" id="exSum"></div>
+          </div>
+        </article>
+        <article class="tile tile-qr" data-reveal>
+          <div class="tile-copy">
+            <p class="kicker">Sharing</p>
+            <h3>Pass a program on with a QR code</h3>
+            <p>The whole program is inside the link, so there is no sign-up. Try scanning the code: it opens the binary increment.</p>
+          </div>
+          <a class="qr" id="qr" href="../app/?lang=en" aria-label="Open the binary increment in TMS2"></a>
+        </article>
+        <article class="tile tile-lim" data-reveal>
+          <div class="tile-copy">
+            <p class="kicker">Whiteboard</p>
+            <h3>Whiteboard mode</h3>
+            <p>Press <kbd>L</kbd> and tape, code and diagram get bigger, so they can be read from the back of the classroom. If the room is bright you can switch to the light theme.</p>
+          </div>
+          <figure class="window lim-shot"><img src="../assets/img/lim.webp" alt="TMS2 in whiteboard mode with the light theme: tape, code and step explanation very large." width="2400" height="1500" loading="lazy"></figure>
+        </article>
+        <article class="tile tile-err" data-reveal>
+          <div class="tile-copy">
+            <p class="kicker">Errors</p>
+            <h3>Errors are explained</h3>
+            <p>If a rule is badly written, the line turns red and TMS2 tells you what is wrong. This is one of its messages:</p>
+          </div>
+          <div class="err" id="errDemo"></div>
+        </article>
+        <article class="tile tile-tapes" data-reveal>
+          <div class="tile-copy">
+            <p class="kicker">More tapes</p>
+            <h3>Two or three tapes too</h3>
+            <p>A rule with 8 parts uses two tapes, one with 11 uses three.</p>
+          </div>
+          <div class="tapes2" aria-hidden="true">
+            <code class="rule8">(0, [A..Z], -, 0, -, [A..Z], &gt;, &gt;)</code>
+            <div class="t2"><span class="lbl">N1</span><span class="c dim">R</span><span class="c dim">O</span><span class="c hd">M</span><span class="c">A</span><span class="c e"></span></div>
+            <div class="t2"><span class="lbl">N2</span><span class="c">R</span><span class="c">O</span><span class="c hd e"></span><span class="c e"></span><span class="c e"></span></div>
+          </div>
+        </article>
+        <article class="tile tile-back" data-reveal>
+          <div class="tile-copy">
+            <p class="kicker">Step back</p>
+            <h3>You can go back</h3>
+            <p>TMS2 remembers every step, so you can go forwards and backwards or drag the time bar.</p>
+          </div>
+          <div class="scrub" aria-hidden="true"><i></i><b></b></div>
+        </article>
+        <article class="tile tile-guide" data-reveal>
+          <div class="tile-copy">
+            <p class="kicker">Guide</p>
+            <h3>A built-in guide</h3>
+            <p>17 chapters, from the first quintuple to symbol classes. The examples open in the simulator with one click.</p>
+          </div>
+          <div class="guide-list" aria-hidden="true"><span>Quintuples</span><span>The tape and the empty cell</span><span>Symbol classes</span><span>Repeated rules</span><span>More tapes</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHONE -->
+  <section class="section phone-sec" id="telefono" aria-labelledby="phoneTitle">
+    <div class="wrap phone-grid">
+      <div class="phone-copy" data-reveal>
+        <p class="eyebrow">On your phone</p>
+        <h2 id="phoneTitle">It works on your phone too</h2>
+        <ul class="checks">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>It opens from a link, with nothing to install.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>After the first time it works offline too.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>You can add it to your Home screen like an app.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Above the keyboard there are the keys you need for quintuples, such as brackets, comma, <code>-</code> <code>&lt;</code> <code>&gt;</code> and <code>#</code>.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Programs stay saved in the browser and you don't need an account.</span></li>
+        </ul>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone p1"><img src="../assets/img/phone-code.webp" alt="" width="780" height="1688" loading="lazy"></div>
+        <div class="phone p2"><img src="../assets/img/phone-diagram.webp" alt="" width="780" height="1688" loading="lazy"></div>
+        <div class="phone p3"><img src="../assets/img/phone-share.webp" alt="" width="780" height="1688" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS: the latest updates; the whole story is in the M&S Labs diary -->
+  <section class="section news-sec" id="novita" aria-labelledby="novitaTitle">
+    <div class="wrap">
+      <header class="head center" data-reveal>
+        <p class="eyebrow">What's new</p>
+        <h2 id="novitaTitle">What's new</h2>
+        <p>TMS2 was born on December 7, 2026 and grows every day. The whole story, together with TASM2's, is on the M&amp;S Labs blog.</p>
+      </header>
+      <ol class="news" data-reveal>
+        <li class="news-item">
+          <span class="news-date"><time datetime="2026-12-08">Dec 8, 2026</time><b>Example</b></span>
+          <h3>The infinite calculator</h3>
+          <p>Six tapes, 63 states and 2174 rules to do arithmetic with numbers as long as you like. You'll find it <a href="#da-provare">above</a>, with sums to try.</p>
+        </li>
+        <li class="news-item">
+          <span class="news-date"><time datetime="2026-12-08">Dec 8, 2026</time><b>Simulator</b></span>
+          <h3>More room with many tapes</h3>
+          <p>A bar to drag shares the space between tapes and diagram. From four tapes up the cells get narrower, and long results wrap.</p>
+        </li>
+        <li class="news-item">
+          <span class="news-date"><time datetime="2026-12-07">Dec 7, 2026</time><b>First version</b></span>
+          <h3>TMS2 is born</h3>
+          <p>Quintuples like in class, tape forwards and backwards, editable diagram, up to 6 tapes, 14 exercises with checking and whiteboard mode.</p>
+        </li>
+      </ol>
+      <div class="news-cta" data-reveal>
+        <a class="btn btn-ghost" href="https://davisco8967.github.io/en/blog/">Read the M&amp;S Labs blog<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHORS -->
+  <section class="section authors-sec" id="autori" aria-labelledby="autoriTitle">
+    <div class="wrap authors-grid">
+      <div class="authors-copy" data-reveal>
+        <p class="eyebrow">About us</p>
+        <h2 id="autoriTitle">Made by two students</h2>
+        <p>We made TMS2 ourselves, Denver and Davide. At school we do Turing machines on an online simulator, and we wanted to try making a handier one, with the diagram, the exercises and the step back.</p>
+        <p class="credit-line">TMS2 took inspiration from <a href="https://www.turingsimulator.net">turingsimulator.net</a> and uses the same syntax.</p>
+        <p>If you find a bug or have an idea, write to us in the <a href="https://github.com/Davisco8967/Turing-Machine-Simulator-2/issues">Issues on GitHub</a>.</p>
+      </div>
+      <div class="authors" data-reveal>
+        <article class="author">
+          <span class="av av-lg av-denver" aria-hidden="true">DM</span>
+          <h3>Earl Denver Balitaan Manalili</h3>
+        </article>
+        <article class="author">
+          <span class="av av-lg av-davide" aria-hidden="true">DS</span>
+          <h3>Davide Scozzi</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-sec" id="domande" aria-labelledby="faqTitle">
+    <div class="wrap faq-grid">
+      <header class="head" data-reveal>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faqTitle">Frequently asked questions</h2>
+        <p>If you can't find the answer, write to us in the <a href="https://github.com/Davisco8967/Turing-Machine-Simulator-2/issues">Issues on GitHub</a>.</p>
+      </header>
+      <div class="faq" data-reveal>
+        <details>
+          <summary>What is a Turing machine?</summary>
+          <p>It is a model of computation invented by Alan Turing in 1936. There is a tape divided into cells, a head that reads and writes one symbol at a time and a list of rules. It looks too simple to be of any use, and yet it can run any algorithm.</p>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <p>Yes. It runs in the browser and you don't have to install anything or create an account.</p>
+        </details>
+        <details>
+          <summary>Where do my programs go?</summary>
+          <p>They stay saved in the browser you are using. To move them to another device or send them to your teacher use <b>Share</b>: the whole program fits in the link or the QR code.</p>
+        </details>
+        <details>
+          <summary>Does it work offline?</summary>
+          <p>Yes, once you have opened it at least once. From the browser menu you can also install it as an app, with <b>Install app</b> or <b>Add to Home screen</b>.</p>
+        </details>
+        <details>
+          <summary>Can it be used on an interactive whiteboard?</summary>
+          <p>Yes, press <kbd>L</kbd> or the whiteboard button at the top. If the classroom is very bright the light theme works better.</p>
+        </details>
+        <details>
+          <summary>Can you make machines with more tapes?</summary>
+          <p>Yes. A rule with 8 parts uses two tapes and one with 11 uses three: first the symbols read, then the ones to write, then the moves. Among the examples there is a word reversed with two tapes.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL: the halting state -->
+  <section class="final" aria-labelledby="finalTitle">
+    <div class="wrap final-in">
+      <div class="halt-node" aria-hidden="true"><span>END</span></div>
+      <h2 id="finalTitle">Now try writing one yourself</h2>
+      <a class="btn btn-primary btn-xl" href="../app/?lang=en">Open TMS2<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="steps-total" id="stepsTotal" aria-live="off"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="TMS2, top of the page">
+        <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
+        <span class="wordmark">TMS<b>2</b></span>
+      </a>
+      <p>Turing Machine Simulator 2, a Turing machine simulator for school.</p>
+      <p class="footer-credit">Made by <b>Earl Denver Balitaan Manalili</b> and <b>Davide Scozzi</b>.</p>
+    </div>
+    <nav class="footer-col" aria-label="Simulator">
+      <h4>Simulator</h4>
+      <a href="../app/?lang=en">Open TMS2</a>
+      <a href="#prova">Examples</a>
+      <a href="#da-provare">The calculator</a>
+      <a href="#novita">What's new</a>
+      <a href="#viste">The three views</a>
+      <a href="#classe">In class</a>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <h4>Project</h4>
+      <a href="https://github.com/Davisco8967/Turing-Machine-Simulator-2"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Source code</a>
+      <a href="https://github.com/Davisco8967/Turing-Machine-Simulator-2/issues">Report a problem</a>
+      <a href="https://github.com/Davisco8967/Turing-Machine-Simulator-2/blob/HEAD/LICENSE">MIT licence</a>
+      <a href="https://github.com/Davisco8967/Turing-Machine-Simulator-2/blob/HEAD/THIRD_PARTY_NOTICES.md">Credits and licences</a>
+    </nav>
+    <div class="footer-col footer-sib">
+      <h4>From the same authors</h4>
+      <a class="sib" href="https://davisco8967.github.io/tasm2/en/"><b>TASM2</b><span>The 8086 Assembly simulator</span><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="../app/js/lang-en.js"></script>
+<script src="../app/js/i18n.js"></script>
+<script src="../app/js/engine.js"></script>
+<script src="../app/js/examples.js"></script>
+<script src="../app/js/exercises.js"></script>
+<script src="../app/js/share.js"></script>
+<script src="../app/vendor/qrcode.js"></script>
+<script src="../assets/js/landing.js"></script>
+</body>
+</html>

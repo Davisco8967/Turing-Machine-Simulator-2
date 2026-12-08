@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var TMS = window.TMS = window.TMS || {};
+  var T = TMS.T || function (s) { return s; };
   var U = TMS.util = {};
   var SVGNS = 'http://www.w3.org/2000/svg';
 
@@ -72,7 +73,7 @@
   U.esc = function (s) {
     return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
   };
-  U.fmt = function (n) { return Number(n).toLocaleString('it-IT'); };
+  U.fmt = function (n) { return Number(n).toLocaleString(TMS.lang === 'en' ? 'en-US' : 'it-IT'); };
   U.clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   U.debounce = function (fn, ms) {
     var t = null;
@@ -86,7 +87,7 @@
     return d;
   };
   U.uid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
-  U.plural = function (n, one, many) { return U.fmt(n) + ' ' + (n === 1 ? one : many); };
+  U.plural = function (n, one, many) { return U.fmt(n) + ' ' + T(n === 1 ? one : many); };
 
   /* ---------- storage ---------- */
   var KEY = 'tms2.v1';
@@ -153,8 +154,8 @@
       var body = U.el('div', null, [
         U.el('p.lead', { text: text }),
         U.el('div.pop-actions', null, [
-          U.button('Annulla', { onclick: function () { done = true; U.closeDialog(); resolve(false); } }),
-          U.button(okLabel || 'Conferma', { cls: 'pill-btn ' + (danger ? 'danger' : 'primary'), onclick: function () { done = true; U.closeDialog(); resolve(true); } })
+          U.button(T('Annulla'), { onclick: function () { done = true; U.closeDialog(); resolve(false); } }),
+          U.button(okLabel || T('Conferma'), { cls: 'pill-btn ' + (danger ? 'danger' : 'primary'), onclick: function () { done = true; U.closeDialog(); resolve(true); } })
         ])
       ]);
       U.openDialog(title, body, { narrow: true, onClose: function () { if (!done) { resolve(false); } } });
@@ -168,7 +169,7 @@
       var err = U.el('p.small', { style: 'color:var(--red);margin:6px 0 0;min-height:18px' });
       function ok() {
         var v = input.value.trim();
-        var problem = check ? check(v) : (v ? '' : 'Scrivi qualcosa.');
+        var problem = check ? check(v) : (v ? '' : T('Scrivi qualcosa.'));
         if (problem) { err.textContent = problem; input.focus(); return; }
         done = true;
         U.closeDialog();
@@ -179,7 +180,7 @@
         label ? U.el('p.lead', { text: label }) : null,
         input, err,
         U.el('div.pop-actions', null, [
-          U.button('Annulla', { onclick: function () { done = true; U.closeDialog(); resolve(null); } }),
+          U.button(T('Annulla'), { onclick: function () { done = true; U.closeDialog(); resolve(null); } }),
           U.button('OK', { cls: 'pill-btn primary', onclick: ok })
         ])
       ]);
@@ -311,13 +312,13 @@
 
   U.timeAgo = function (ts) {
     var s = Math.round((Date.now() - ts) / 1000);
-    if (s < 60) { return 'adesso'; }
+    if (s < 60) { return T('adesso'); }
     var m = Math.round(s / 60);
-    if (m < 60) { return m + ' min fa'; }
+    if (m < 60) { return m + T(' min fa'); }
     var h = Math.round(m / 60);
-    if (h < 24) { return h + (h === 1 ? ' ora fa' : ' ore fa'); }
+    if (h < 24) { return h + (h === 1 ? T(' ora fa') : T(' ore fa')); }
     var d = Math.round(h / 24);
-    if (d < 30) { return d + (d === 1 ? ' giorno fa' : ' giorni fa'); }
+    if (d < 30) { return d + (d === 1 ? T(' giorno fa') : T(' giorni fa')); }
     return new Date(ts).toLocaleDateString('it-IT');
   };
 

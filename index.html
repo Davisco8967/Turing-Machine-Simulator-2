@@ -10,6 +10,11 @@
 <meta property="og:description" content="Un simulatore di macchine di Turing per la scuola, di Earl Denver Balitaan Manalili e Davide Scozzi.">
 <meta property="og:image" content="https://davisco8967.github.io/Turing-Machine-Simulator-2/assets/img/app-run.webp">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://davisco8967.github.io/Turing-Machine-Simulator-2/">
+<link rel="canonical" href="https://davisco8967.github.io/Turing-Machine-Simulator-2/">
+<link rel="alternate" hreflang="it" href="https://davisco8967.github.io/Turing-Machine-Simulator-2/">
+<link rel="alternate" hreflang="en" href="https://davisco8967.github.io/Turing-Machine-Simulator-2/en/">
+<link rel="alternate" hreflang="x-default" href="https://davisco8967.github.io/Turing-Machine-Simulator-2/">
 <link rel="icon" type="image/svg+xml" href="app/icons/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="app/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
@@ -19,8 +24,21 @@
 <link rel="stylesheet" href="assets/css/landing.css">
 <script>
   /* Links shared before the landing page existed pointed here: send them to the simulator. */
-  if (/[#&](p|e)=/.test(location.hash)) { location.replace('app/' + location.search + location.hash); }
+  if (/[#&](p|e)=/.test(location.hash)) { location.replace((document.documentElement.lang === 'en' ? '../app/' : 'app/') + location.search + location.hash); }
   document.documentElement.className += ' js';
+</script>
+<script data-lang-pref data-alt-lang="en" data-alt="en/">
+  /* Language: the page remembers IT or EN, chosen with the switch in the menu (shared with the M&S sites). */
+  (function (s) {
+    try {
+      var want = localStorage.getItem('ms-lang');
+      if (want && want === s.getAttribute('data-alt-lang')) { location.replace(s.getAttribute('data-alt') + location.hash); }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-lang-switch]');
+        if (a) { localStorage.setItem('ms-lang', a.getAttribute('hreflang')); }
+      });
+    } catch (e) {}
+  })(document.currentScript);
 </script>
 </head>
 <body>
@@ -63,6 +81,7 @@
       <a href="#autori">Chi siamo</a>
       <a href="#domande">Domande</a>
     </nav>
+    <a class="nav-lang" translate="no" data-lang-switch href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
     <a class="btn btn-primary btn-sm" href="app/">Apri TMS2<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
   <div class="ptape" id="ptape" aria-hidden="true"></div>
@@ -537,6 +556,8 @@
   </div>
 </footer>
 
+<script src="app/js/lang-en.js"></script>
+<script src="app/js/i18n.js"></script>
 <script src="app/js/engine.js"></script>
 <script src="app/js/examples.js"></script>
 <script src="app/js/exercises.js"></script>

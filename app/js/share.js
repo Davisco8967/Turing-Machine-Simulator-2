@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var TMS = window.TMS = window.TMS || {};
+  var T = TMS.T || function (s) { return s; };
 
   function toB64url(bytes) {
     var s = '';
@@ -42,7 +43,7 @@
       var p = kind === 'z' ? pipe(bytes, new DecompressionStream('deflate-raw')) : Promise.resolve(bytes);
       return p.then(function (b) {
         var data = JSON.parse(new TextDecoder().decode(b));
-        if (!data || typeof data.code !== 'string') { throw new Error('dati non validi'); }
+        if (!data || typeof data.code !== 'string') { throw new Error(T('dati non validi')); }
         return data;
       });
     } catch (e) {

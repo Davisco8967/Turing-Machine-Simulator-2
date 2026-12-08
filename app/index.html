@@ -22,6 +22,21 @@
 <link rel="preload" href="fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 <script>
+  /* Language before anything else: ?lang=en or ?lang=it, then the choice saved
+     on the M&S sites or in the settings, then the language of the browser. */
+  (function () {
+    var lang = 'it';
+    try {
+      var q = /[?&]lang=(it|en)\b/.exec(location.search);
+      var saved = localStorage.getItem('ms-lang');
+      if (q) { lang = q[1]; localStorage.setItem('ms-lang', lang); }
+      else if (saved === 'it' || saved === 'en') { lang = saved; }
+      else { lang = /^it\b/i.test(navigator.language || 'it') ? 'it' : 'en'; }
+    } catch (e) {}
+    document.documentElement.setAttribute('lang', lang);
+  })();
+</script>
+<script>
   /* Theme, text size and panel width before the first paint. */
   try {
     var saved = JSON.parse(localStorage.getItem('tms2.v1') || '{}').settings || {};
@@ -238,6 +253,8 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="qr-full" id="qrFull" hidden></div>
 
+<script src="js/lang-en.js"></script>
+<script src="js/i18n.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/util.js"></script>

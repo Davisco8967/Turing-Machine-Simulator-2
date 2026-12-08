@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   var TMS = window.TMS;
+  var T = TMS.T || function (s) { return s; };
   var E = TMS.engine;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var totalSteps = 0;
@@ -24,9 +25,9 @@
     s.appendChild(u);
     return s;
   }
-  function fmt(n) { return n.toLocaleString('it-IT'); }
+  function fmt(n) { return n.toLocaleString(TMS.lang === 'en' ? 'en-US' : 'it-IT'); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
-  function appUrl() { return new URL('app/', location.href).href.split('#')[0]; }
+  function appUrl() { return new URL(document.documentElement.lang === 'en' ? '../app/?lang=en' : 'app/', location.href).href.split('#')[0]; }
   function whenVisible(node, cb, threshold) {
     if (!('IntersectionObserver' in window)) { cb(); return; }
     var io = new IntersectionObserver(function (entries) {
@@ -37,21 +38,21 @@
 
   /* ---------- Narration, as in the simulator ---------- */
   function chip(text, cls) { return el('span', 'chip ' + cls, text); }
-  function moveChip(m) { return chip(m < 0 ? '‹ sinistra' : m > 0 ? 'destra ›' : 'resta ferma', 'chip-move'); }
+  function moveChip(m) { return chip(m < 0 ? T('‹ sinistra') : m > 0 ? T('destra ›') : T('resta ferma'), 'chip-move'); }
   /* Describes the rule about to be applied: step number, state, symbol read,
      what it writes, where it moves, the next state. */
   function narrate(host, stepNo, rule, read) {
     host.textContent = '';
     host.classList.remove('halt');
-    var parts = [el('span', 'step-no', 'Passo ' + fmt(stepNo)), chip(E.showState(rule.state), 'chip-state'), el('span', null, 'legge'), chip(E.showSymbol(read), 'chip-sym'), el('span', 'arrow', '→')];
+    var parts = [el('span', 'step-no', T('Passo ') + fmt(stepNo)), chip(E.showState(rule.state), 'chip-state'), el('span', null, T('legge')), chip(E.showSymbol(read), 'chip-sym'), el('span', 'arrow', '→')];
     var w = rule.write[0];
     if (w === read) {
-      parts.push(el('span', null, read === ' ' ? 'la lascia vuota' : 'lascia'));
+      parts.push(el('span', null, read === ' ' ? T('la lascia vuota') : 'lascia'));
       if (read !== ' ') { parts.push(chip(read, 'chip-write')); }
     } else if (w === ' ') {
-      parts.push(el('span', null, 'cancella'));
+      parts.push(el('span', null, T('cancella')));
     } else {
-      parts.push(el('span', null, 'scrive'));
+      parts.push(el('span', null, T('scrive')));
       parts.push(chip(w, 'chip-write'));
     }
     parts.push(moveChip(rule.move[0]));
@@ -283,7 +284,7 @@
       var r = m.next();
       if (r >= 0) { narrate(narr, m.steps + 1, prog.rules[r], m.symbolAt(0, m.heads[0])); }
       countEl.innerHTML = '';
-      countEl.appendChild(document.createTextNode('ha contato fino a '));
+      countEl.appendChild(document.createTextNode(T('ha contato fino a ')));
       countEl.appendChild(el('em', null, fmt(count)));
       countEl.appendChild(document.createTextNode(' · '));
       countEl.appendChild(el('b', null, count.toString(2)));
@@ -314,7 +315,7 @@
 
     function setPlaying(on) {
       playing = on;
-      playBtn.setAttribute('aria-label', on ? 'Metti in pausa la macchina' : 'Fai ripartire la macchina');
+      playBtn.setAttribute('aria-label', on ? T('Metti in pausa la macchina') : T('Fai ripartire la macchina'));
       playBtn.querySelector('use').setAttribute('href', on ? '#i-pause' : '#i-play');
       if (on) { kick(); }
     }
@@ -481,9 +482,9 @@
       $('pgFile').textContent = cur.title;
       $('pgDesc').textContent = cur.description;
       input.value = cur.tape || '';
-      input.placeholder = 'Nastro vuoto: scrivi l\'ingresso';
+      input.placeholder = T('Nastro vuoto: scrivi l\'ingresso');
       program = E.compile(cur.code, {});
-      $('pgStats').textContent = program.active.length + ' regole · ' + program.states.length + ' stati';
+      $('pgStats').textContent = program.active.length + T(' regole · ') + program.states.length + T(' stati');
       renderCode();
       restart();
     }
@@ -550,19 +551,19 @@
         narr.classList.add('halt');
         if (run.halted) {
           var out = v.tapes[0].output().text;
-          narr.appendChild(el('span', null, 'La macchina si ferma: nello stato'));
+          narr.appendChild(el('span', null, T('La macchina si ferma: nello stato')));
           narr.appendChild(chip(E.showState(v.stateName()), 'chip-state'));
-          narr.appendChild(el('span', null, 'non c\'è una regola per'));
+          narr.appendChild(el('span', null, T('non c\'è una regola per')));
           narr.appendChild(chip(E.showSymbol(v.symbolAt(0, h)), 'chip-sym'));
           narr.appendChild(el('span', 'arrow', '·'));
-          narr.appendChild(el('span', null, 'Sul nastro:'));
-          narr.appendChild(chip(out === '' ? 'vuoto' : out, 'chip-write'));
+          narr.appendChild(el('span', null, T('Sul nastro:')));
+          narr.appendChild(chip(out === '' ? T('vuoto') : out, 'chip-write'));
         } else {
-          narr.appendChild(el('span', null, 'Dopo ' + fmt(run.length) + ' passi la macchina non si è ancora fermata.'));
+          narr.appendChild(el('span', null, T('Dopo ') + fmt(run.length) + T(' passi la macchina non si è ancora fermata.')));
         }
       }
       bar.style.width = (run.length ? step / run.length * 100 : 100) + '%';
-      stepsEl.textContent = fmt(step) + ' / ' + fmt(run.length) + ' passi';
+      stepsEl.textContent = fmt(step) + ' / ' + fmt(run.length) + T(' passi');
     }
 
     function tick() {
@@ -576,7 +577,7 @@
     function play() {
       if (step >= run.length) { show(0, false); }
       playing = true;
-      playBtn.setAttribute('aria-label', 'Pausa');
+      playBtn.setAttribute('aria-label', T('Pausa'));
       playBtn.querySelector('use').setAttribute('href', '#i-pause');
       clearTimeout(timer);
       timer = setTimeout(tick, 220);
@@ -585,7 +586,7 @@
       playing = false;
       clearTimeout(timer);
       timer = 0;
-      playBtn.setAttribute('aria-label', 'Esegui');
+      playBtn.setAttribute('aria-label', T('Esegui'));
       playBtn.querySelector('use').setAttribute('href', '#i-play');
     }
 
@@ -660,19 +661,19 @@
       host.appendChild(li);
       return li;
     });
-    sum.textContent = 'Premi Verifica';
+    sum.textContent = T('Premi Verifica');
     function done() {
       sum.classList.add('done');
-      sum.textContent = 'Tutti i casi passano: esercizio risolto';
+      sum.textContent = T('Tutti i casi passano: esercizio risolto');
     }
     if (reduce) { items.forEach(function (li) { li.classList.add('ok'); }); done(); return; }
     whenVisible(host, function () {
       var i = 0;
-      sum.textContent = 'Verifica in corso…';
+      sum.textContent = T('Verifica in corso…');
       (function next() {
         if (i >= items.length) { done(); return; }
         items[i++].classList.add('ok');
-        sum.textContent = 'Verifica in corso… ' + i + ' / ' + items.length;
+        sum.textContent = T('Verifica in corso… ') + i + ' / ' + items.length;
         setTimeout(next, 420);
       })();
     }, 0.5);
@@ -719,9 +720,9 @@
       if (totalSteps === shown || totalSteps === 0) { return; }
       shown = totalSteps;
       host.textContent = '';
-      host.appendChild(document.createTextNode('Mentre eri su questa pagina, le macchine hanno fatto '));
+      host.appendChild(document.createTextNode(T('Mentre eri su questa pagina, le macchine hanno fatto ')));
       host.appendChild(el('b', null, fmt(totalSteps)));
-      host.appendChild(document.createTextNode(totalSteps === 1 ? ' passo.' : ' passi.'));
+      host.appendChild(document.createTextNode(totalSteps === 1 ? T(' passo.') : T(' passi.')));
     }, 500);
   }
 

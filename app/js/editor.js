@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   var TMS = window.TMS = window.TMS || {};
+  var T = TMS.T || function (s) { return s; };
   var U = TMS.util;
   var uidx = TMS.engine.unescapedIndexOf;
   var PAD_X = 14;
@@ -139,8 +140,8 @@
     this.area = U.el('div.ed-area');
     this.marks = U.el('div.ed-marks', { 'aria-hidden': 'true' });
     this.hl = U.el('pre.ed-hl', { 'aria-hidden': 'true' });
-    this.ta = U.el('textarea.ed-input', { spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', wrap: 'off', 'aria-label': 'Quintuple della macchina', 'data-gramm': 'false' });
-    this.empty = U.el('div.ed-empty', { html: 'Scrivi qui le quintuple, una o più per riga:<br><b>(stato, letto, nuovo stato, scritto, movimento)</b><br>Per esempio <b>(0, 1, 0, 0, &gt;)</b>. Le righe che iniziano con <b>#</b> sono commenti.' });
+    this.ta = U.el('textarea.ed-input', { spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', autocorrect: 'off', wrap: 'off', 'aria-label': T('Quintuple della macchina'), 'data-gramm': 'false' });
+    this.empty = U.el('div.ed-empty', { html: T('Scrivi qui le quintuple, una o più per riga:<br><b>(stato, letto, nuovo stato, scritto, movimento)</b><br>Per esempio <b>(0, 1, 0, 0, &gt;)</b>. Le righe che iniziano con <b>#</b> sono commenti.') });
     this.measure = U.el('span', { style: 'position:absolute;visibility:hidden;white-space:pre;left:-9999px;top:0', text: 'MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM' });
     this.area.appendChild(this.marks);
     this.area.appendChild(this.hl);

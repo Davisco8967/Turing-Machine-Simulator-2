@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   var TMS = window.TMS;
+  var T = TMS.T || function (s) { return s; };
   var U = TMS.util;
   var E = TMS.engine;
   var $ = U.$;
@@ -44,7 +45,7 @@
     var ok = U.save({ settings: settings, programs: programs, exercises: exState, current: doc ? { kind: doc.kind, id: doc.id } : null });
     var dot = $('saveDot');
     dot.classList.toggle('dirty', !ok);
-    dot.title = ok ? 'Salvato nel browser' : 'Non è stato possibile salvare nel browser';
+    dot.title = ok ? T('Salvato nel browser') : T('Non è stato possibile salvare nel browser');
   }, 350);
   function touch() {
     $('saveDot').classList.add('dirty');
@@ -155,17 +156,17 @@
     b.innerHTML = '';
     b.className = 'problems' + (errs.length ? ' err' : warns.length ? ' warn' : ' ok');
     if (errs.length) {
-      U.append(b, [U.icon('alert'), U.el('b', { text: U.plural(errs.length, 'errore', 'errori') }), U.el('span.sep', { text: '·' }), U.el('span', { text: 'riga ' + (errs[0].line + 1) + ': ' + errs[0].title, style: 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0' })]);
-      b.title = 'Vai al primo errore';
+      U.append(b, [U.icon('alert'), U.el('b', { text: U.plural(errs.length, 'errore', 'errori') }), U.el('span.sep', { text: '·' }), U.el('span', { text: T('riga ') + (errs[0].line + 1) + ': ' + errs[0].title, style: 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0' })]);
+      b.title = T('Vai al primo errore');
     } else if (warns.length) {
       U.append(b, [U.icon('alert'), U.plural(warns.length, 'avviso', 'avvisi'), U.el('span.sep', { text: '·' }), U.el('span', { text: warns[0].title, style: 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0' })]);
-      b.title = 'Vai al primo avviso';
+      b.title = T('Vai al primo avviso');
     } else {
-      U.append(b, [U.icon('check'), 'Nessun errore']);
+      U.append(b, [U.icon('check'), T('Nessun errore')]);
       b.title = '';
     }
     var stats = U.plural(program.active.length, 'regola', 'regole') + ' · ' + U.plural(program.states.length, 'stato', 'stati');
-    if (program.tapes > 1) { stats += ' · ' + program.tapes + ' nastri'; }
+    if (program.tapes > 1) { stats += ' · ' + program.tapes + T(' nastri'); }
     b.appendChild(U.el('span.stats', { text: stats }));
   }
 
@@ -178,21 +179,21 @@
 
   /* ---------- assistant line under the editor ---------- */
 
-  function symWord(s) { return s === ' ' ? 'una cella vuota' : '«' + s + '»'; }
-  function moveWord(m) { return m < 0 ? 'va a sinistra' : m > 0 ? 'va a destra' : 'resta ferma'; }
+  function symWord(s) { return s === ' ' ? T('una cella vuota') : '«' + s + '»'; }
+  function moveWord(m) { return m < 0 ? T('va a sinistra') : m > 0 ? T('va a destra') : T('resta ferma'); }
 
   function explainRule(r) {
     if (r.read.length === 1) {
       var rd = r.read[0];
       var wr = r.write[0];
       var act;
-      if (wr === rd) { act = rd === ' ' ? 'non scrive nulla' : 'lascia ' + symWord(wr); }
-      else if (wr === ' ') { act = 'cancella la cella'; }
-      else { act = 'scrive ' + symWord(wr); }
-      return 'Nello stato <b>' + U.esc(E.showState(r.state)) + '</b>, se legge ' + U.esc(symWord(rd)) + ': ' + U.esc(act) + ', ' + moveWord(r.move[0]) + ' e passa allo stato <b>' + U.esc(E.showState(r.next)) + '</b>.';
+      if (wr === rd) { act = rd === ' ' ? T('non scrive nulla') : T('lascia ') + symWord(wr); }
+      else if (wr === ' ') { act = T('cancella la cella'); }
+      else { act = T('scrive ') + symWord(wr); }
+      return T('Nello stato <b>') + U.esc(E.showState(r.state)) + T('</b>, se legge ') + U.esc(symWord(rd)) + ': ' + U.esc(act) + ', ' + moveWord(r.move[0]) + T(' e passa allo stato <b>') + U.esc(E.showState(r.next)) + '</b>.';
     }
-    return 'Nello stato <b>' + U.esc(E.showState(r.state)) + '</b>, se legge ' + r.read.map(function (s, t) { return U.esc(symWord(s)) + ' sul nastro ' + (t + 1); }).join(', ') +
-      ': scrive ' + r.write.map(function (s) { return U.esc(E.showSymbol(s)); }).join(', ') + ', muove le testine (' + r.move.map(function (m) { return m < 0 ? '&lt;' : m > 0 ? '&gt;' : '-'; }).join(', ') + ') e passa allo stato <b>' + U.esc(E.showState(r.next)) + '</b>.';
+    return T('Nello stato <b>') + U.esc(E.showState(r.state)) + T('</b>, se legge ') + r.read.map(function (s, t) { return U.esc(symWord(s)) + T(' sul nastro ') + (t + 1); }).join(', ') +
+      T(': scrive ') + r.write.map(function (s) { return U.esc(E.showSymbol(s)); }).join(', ') + T(', muove le testine (') + r.move.map(function (m) { return m < 0 ? '&lt;' : m > 0 ? '&gt;' : '-'; }).join(', ') + T(') e passa allo stato <b>') + U.esc(E.showState(r.next)) + '</b>.';
   }
 
   function updateAssist() {
@@ -215,7 +216,7 @@
       var info = program.warnings.find(function (d) { return d.line === line && d.severity === 'info'; });
       var html = explainRule(r);
       var more = '';
-      if (src.rules.length > 1) { more = 'Con le classi questa quintupla vale per ' + src.rules.length + ' combinazioni: questa è la prima.'; }
+      if (src.rules.length > 1) { more = T('Con le classi questa quintupla vale per ') + src.rules.length + T(' combinazioni: questa è la prima.'); }
       a.className = 'assist';
       U.append(a, [U.icon('info'), U.el('div', null, [U.el('span', { html: html }), more ? U.el('span.hint', { text: more }) : null, info ? U.el('span.hint', { text: info.title }) : null])]);
       return;
@@ -253,11 +254,11 @@
   function tapeInput(t, k) {
     var inp = U.el('input', {
       type: 'text', spellcheck: 'false', autocomplete: 'off', autocapitalize: settings.caseSensitive ? 'off' : 'characters',
-      placeholder: k > 1 ? (t === 0 ? 'Ingresso' : 'Vuoto') : 'Nastro vuoto: scrivi l\'ingresso',
-      'aria-label': 'Nastro ' + (t + 1) + ': contenuto iniziale'
+      placeholder: k > 1 ? (t === 0 ? T('Ingresso') : T('Vuoto')) : T('Nastro vuoto: scrivi l\'ingresso'),
+      'aria-label': T('Nastro ') + (t + 1) + T(': contenuto iniziale')
     });
     inp.value = doc.rec.inputs[t] || '';
-    var clear = U.button('', { cls: 'icon-btn sm clear', icon: 'x', title: 'Svuota il nastro' });
+    var clear = U.button('', { cls: 'icon-btn sm clear', icon: 'x', title: T('Svuota il nastro') });
     clear.hidden = !inp.value;
     function changed() {
       doc.rec.inputs[t] = inp.value;
@@ -273,7 +274,7 @@
     });
     clear.addEventListener('click', function () { inp.value = ''; changed(); inp.focus(); });
     return U.el('label.tape-input', null, [
-      U.el('span.lbl', null, [U.icon('tape'), U.el('span', { text: k > 1 ? 'N' + (t + 1) : 'Nastro' })]),
+      U.el('span.lbl', null, [U.icon('tape'), U.el('span', { text: k > 1 ? 'N' + (t + 1) : T('Nastro') })]),
       inp,
       clear
     ]);
@@ -347,9 +348,9 @@
     var label = $('stepLabel');
     label.innerHTML = '';
     if (run) {
-      U.append(label, [U.el('b', { text: U.fmt(step) }), ' / ' + U.fmt(run.length) + (run.halted ? '' : '+') + ' passi']);
+      U.append(label, [U.el('b', { text: U.fmt(step) }), ' / ' + U.fmt(run.length) + (run.halted ? '' : '+') + T(' passi')]);
     } else {
-      label.textContent = '0 passi';
+      label.textContent = T('0 passi');
     }
     $('ctlFirst').disabled = !run || step === 0;
     $('ctlPrev').disabled = !run || step === 0;
@@ -362,13 +363,13 @@
   }
 
   function chipSym(ch, cls) {
-    if (ch === ' ') { return U.el('span.chip.' + (cls || 'chip-sym') + '.blank', { text: 'vuota' }); }
+    if (ch === ' ') { return U.el('span.chip.' + (cls || 'chip-sym') + '.blank', { text: T('vuota') }); }
     return U.el('span.chip.' + (cls || 'chip-sym'), { text: ch });
   }
   function chipState(s) { return U.el('span.chip.chip-state', { text: E.showState(s) }); }
   function chipMove(m, short) {
     var icon = m < 0 ? 'left' : m > 0 ? 'right' : 'minus';
-    return U.el('span.chip.chip-move', { title: m < 0 ? 'sinistra' : m > 0 ? 'destra' : 'ferma' }, [U.icon(icon), short ? null : (m < 0 ? 'sinistra' : m > 0 ? 'destra' : 'ferma')]);
+    return U.el('span.chip.chip-move', { title: m < 0 ? T('sinistra') : m > 0 ? T('destra') : T('ferma') }, [U.icon(icon), short ? null : (m < 0 ? T('sinistra') : m > 0 ? T('destra') : T('ferma'))]);
   }
 
   function narrate() {
@@ -377,7 +378,7 @@
     n.innerHTML = '';
     if (program && !program.ok) {
       n.classList.add('stale');
-      U.append(n, [U.icon('alert'), 'Correggi ' + (program.errors.length === 1 ? 'l\'errore' : 'gli errori') + ' nelle quintuple per eseguire la macchina.']);
+      U.append(n, [U.icon('alert'), T('Correggi ') + (program.errors.length === 1 ? T('l\'errore') : T('gli errori')) + T(' nelle quintuple per eseguire la macchina.')]);
       return;
     }
     if (!run) { return; }
@@ -387,29 +388,29 @@
       var out = v.tapes[0].output().text;
       U.append(n, [
         U.icon('flag', 'halt-icon'),
-        U.el('b', { text: 'Fine della computazione' }),
-        U.el('span', { text: step === 0 ? 'subito, nello stato' : 'dopo ' + U.plural(step, 'passo', 'passi') + ', nello stato' }),
+        U.el('b', { text: T('Fine della computazione') }),
+        U.el('span', { text: step === 0 ? T('subito, nello stato') : T('dopo ') + U.plural(step, 'passo', 'passi') + T(', nello stato') }),
         chipState(v.stateName()),
         U.el('span.arrow', { text: '·' }),
-        U.el('span', { text: 'risultato' }),
-        out ? U.el('span.chip.chip-out' + (out.length > 40 ? '.long' : ''), { text: out, title: out }) : U.el('span.chip.chip-sym.blank', { text: 'nastro vuoto' })
+        U.el('span', { text: T('risultato') }),
+        out ? U.el('span.chip.chip-out' + (out.length > 40 ? '.long' : ''), { text: out, title: out }) : U.el('span.chip.chip-sym.blank', { text: T('nastro vuoto') })
       ]);
       return;
     }
     if (step >= run.length) {
       n.classList.add('limit');
-      U.append(n, [U.icon('alert'), 'Dopo ' + U.plural(run.length, 'passo', 'passi') + ' la macchina non si è ancora fermata.', U.el('button.link-btn', { type: 'button', text: 'Continua', onclick: function () { continueRun(true); } })]);
+      U.append(n, [U.icon('alert'), T('Dopo ') + U.plural(run.length, 'passo', 'passi') + T(' la macchina non si è ancora fermata.'), U.el('button.link-btn', { type: 'button', text: T('Continua'), onclick: function () { continueRun(true); } })]);
       return;
     }
     var r = program.rules[run.ruleAt(step)];
     var k = run.rt.k;
-    var parts = [U.el('span.step-no', { text: 'Passo ' + U.fmt(step + 1) }), chipState(r.state), U.el('span', { text: 'legge' })];
+    var parts = [U.el('span.step-no', { text: T('Passo ') + U.fmt(step + 1) }), chipState(r.state), U.el('span', { text: 'legge' })];
     var t;
     for (t = 0; t < k; t++) { parts.push(chipSym(v.symbolAt(t, v.heads[t]))); }
     parts.push(U.el('span.arrow', { text: '→' }));
     if (k === 1) {
       var rd = v.symbolAt(0, v.heads[0]);
-      if (r.write[0] === rd) { parts.push(U.el('span', { text: rd === ' ' ? 'la lascia vuota' : 'lascia' })); if (rd !== ' ') { parts.push(chipSym(rd, 'chip-write')); } }
+      if (r.write[0] === rd) { parts.push(U.el('span', { text: rd === ' ' ? T('la lascia vuota') : 'lascia' })); if (rd !== ' ') { parts.push(chipSym(rd, 'chip-write')); } }
       else if (r.write[0] === ' ') { parts.push(U.el('span', { text: 'cancella' })); }
       else { parts.push(U.el('span', { text: 'scrive' })); parts.push(chipSym(r.write[0], 'chip-write')); }
     } else {
@@ -429,9 +430,9 @@
       host.appendChild(U.el('span.meta', { title: title || null }, [label, U.el('b', { text: value })]));
     }
     var steps = run ? step : 0;
-    meta('Passi', U.fmt(steps));
+    meta(T('Passi'), U.fmt(steps));
     var heads = run ? Array.from(run.view.heads) : [0];
-    meta(heads.length > 1 ? 'Testine' : 'Cella', heads.join(' · '), 'Posizione della testina: la cella 0 è il primo carattere dell\'ingresso');
+    meta(heads.length > 1 ? T('Testine') : T('Cella'), heads.join(' · '), T('Posizione della testina: la cella 0 è il primo carattere dell\'ingresso'));
   }
 
   function highlight(follow) {
@@ -468,7 +469,7 @@
   function ensureRun() {
     if (run) { return true; }
     if (program && !program.ok) {
-      U.toast('Prima correggi gli errori nelle quintuple', 'err');
+      U.toast(T('Prima correggi gli errori nelle quintuple'), 'err');
       gotoProblem();
     }
     return false;
@@ -479,7 +480,7 @@
     var b = $('ctlPlay');
     b.classList.toggle('playing', on);
     U.setIcon(b.querySelector('.ic'), on ? 'pause' : 'play');
-    b.title = on ? 'Pausa (Spazio)' : 'Avvia (Spazio)';
+    b.title = on ? T('Pausa (Spazio)') : T('Avvia (Spazio)');
   }
 
   function pause() {
@@ -551,25 +552,25 @@
     var ex = doc.ex;
     card.hidden = false;
     card.classList.toggle('solved', !!doc.rec.solved);
-    var dots = U.el('span.ex-level', { title: 'Livello ' + ex.level + ' di 3' });
+    var dots = U.el('span.ex-level', { title: T('Livello ') + ex.level + T(' di 3') });
     for (var i = 1; i <= 3; i++) { dots.appendChild(U.el('i' + (i <= ex.level ? '.on' : ''))); }
     var top = U.el('div.ex-top', null, [
-      U.el('span.ex-kicker', { text: 'Esercizio · ' + TMS.exercises.levels[ex.level] }),
+      U.el('span.ex-kicker', { text: T('Esercizio · ') + TMS.exercises.levels[ex.level] }),
       dots,
-      doc.rec.solved ? U.el('span.ex-solved', null, [U.icon('check'), 'Risolto']) : null,
-      U.button('', { cls: 'icon-btn sm ex-collapse', icon: 'chevron', title: 'Riduci o espandi', onclick: function () { card.classList.toggle('collapsed'); } })
+      doc.rec.solved ? U.el('span.ex-solved', null, [U.icon('check'), T('Risolto')]) : null,
+      U.button('', { cls: 'icon-btn sm ex-collapse', icon: 'chevron', title: T('Riduci o espandi'), onclick: function () { card.classList.toggle('collapsed'); } })
     ]);
     var examples = U.el('div.ex-examples');
     ex.examples.forEach(function (e) {
-      var inEl = U.el('span.in', { text: e.input || 'nastro vuoto', title: 'Prova questo nastro', style: 'cursor:pointer' + (e.input ? '' : ';font-family:var(--font-ui);font-style:italic;color:var(--muted)') });
+      var inEl = U.el('span.in', { text: e.input || T('nastro vuoto'), title: T('Prova questo nastro'), style: 'cursor:pointer' + (e.input ? '' : ';font-family:var(--font-ui);font-style:italic;color:var(--muted)') });
       inEl.addEventListener('click', function () { loadTest(e); });
-      U.append(examples, [inEl, U.el('span.arr', { text: '→' }), U.el('span.out', { text: e.expected || 'nastro vuoto' })]);
+      U.append(examples, [inEl, U.el('span.arr', { text: '→' }), U.el('span.out', { text: e.expected || T('nastro vuoto') })]);
     });
-    var hint = U.el('div.ex-hint', { hidden: true }, [U.el('b', { text: 'Suggerimento. ' }), ex.hint]);
+    var hint = U.el('div.ex-hint', { hidden: true }, [U.el('b', { text: T('Suggerimento. ') }), ex.hint]);
     var actions = U.el('div.ex-actions', null, [
-      U.button('Verifica', { cls: 'pill-btn primary', icon: 'tests', onclick: function () { verify(true); } }),
-      U.button('Suggerimento', { icon: 'bulb', onclick: function () { hint.hidden = !hint.hidden; } }),
-      U.button('Altri esercizi', { icon: 'target', onclick: openExercises })
+      U.button(T('Verifica'), { cls: 'pill-btn primary', icon: 'tests', onclick: function () { verify(true); } }),
+      U.button(T('Suggerimento'), { icon: 'bulb', onclick: function () { hint.hidden = !hint.hidden; } }),
+      U.button(T('Altri esercizi'), { icon: 'target', onclick: openExercises })
     ]);
     card.appendChild(top);
     card.appendChild(U.el('div.ex-body', null, [
@@ -604,7 +605,7 @@
     }
     if (!program.ok) {
       results = null;
-      if (explicit) { U.toast('Prima correggi gli errori nelle quintuple', 'err'); }
+      if (explicit) { U.toast(T('Prima correggi gli errori nelle quintuple'), 'err'); }
       renderTests();
       return;
     }
@@ -615,10 +616,10 @@
       doc.rec.solved = true;
       touch();
       U.celebrate();
-      U.toast('Esercizio risolto: tutti i ' + tests.length + ' casi di prova sono giusti!', 'ok');
+      U.toast(T('Esercizio risolto: tutti i ') + tests.length + T(' casi di prova sono giusti!'), 'ok');
       renderExerciseCard();
     } else if (explicit && tests.length) {
-      U.toast(all ? 'Tutti i casi di prova sono giusti' : passed + ' casi giusti su ' + tests.length, all ? 'ok' : 'err');
+      U.toast(all ? T('Tutti i casi di prova sono giusti') : passed + T(' casi giusti su ') + tests.length, all ? 'ok' : 'err');
     }
     renderTests();
   }
@@ -642,35 +643,35 @@
     pane.innerHTML = '';
     pane.appendChild(U.el('div.tests-head', null, [
       U.el('div', { style: 'flex:1;min-width:0' }, [
-        U.el('h3', { text: 'Casi di prova' }),
-        U.el('p', { text: isEx ? 'Per ogni nastro la macchina deve fermarsi entro ' + U.fmt(settings.verifyMaxSteps) + ' passi con il risultato atteso.' : 'Un nastro di partenza e il risultato atteso: la verifica li prova tutti, come nelle gare.' })
+        U.el('h3', { text: T('Casi di prova') }),
+        U.el('p', { text: isEx ? T('Per ogni nastro la macchina deve fermarsi entro ') + U.fmt(settings.verifyMaxSteps) + T(' passi con il risultato atteso.') : T('Un nastro di partenza e il risultato atteso: la verifica li prova tutti, come nelle gare.') })
       ]),
-      U.button('Verifica', { cls: 'pill-btn primary', icon: 'tests', onclick: function () { verify(true); }, disabled: !tests.length })
+      U.button(T('Verifica'), { cls: 'pill-btn primary', icon: 'tests', onclick: function () { verify(true); }, disabled: !tests.length })
     ]));
     if (results && tests.length) {
       var passed = results.filter(function (r) { return r.pass; }).length;
       var ok = passed === tests.length;
       pane.appendChild(U.el('div.tests-summary.' + (ok ? 'pass' : 'fail'), null, [
         U.el('span.big', { text: passed + '/' + tests.length }),
-        U.el('span.txt', { text: ok ? (isEx ? 'Tutti giusti: esercizio risolto!' : 'Tutti i casi di prova sono giusti.') : 'Clicca un caso sbagliato per vedere la macchina al lavoro su quel nastro.' })
+        U.el('span.txt', { text: ok ? (isEx ? T('Tutti giusti: esercizio risolto!') : T('Tutti i casi di prova sono giusti.')) : T('Clicca un caso sbagliato per vedere la macchina al lavoro su quel nastro.') })
       ]));
     } else if (program && !program.ok && tests.length) {
-      pane.appendChild(U.el('div.tests-summary.fail', null, [U.icon('alert'), U.el('span.txt', { text: 'Ci sono errori nelle quintuple: correggili per verificare.' })]));
+      pane.appendChild(U.el('div.tests-summary.fail', null, [U.icon('alert'), U.el('span.txt', { text: T('Ci sono errori nelle quintuple: correggili per verificare.') })]));
     }
     var list = U.el('div.test-list');
     tests.forEach(function (t, i) {
       var res = results && results[i];
       var cls = res ? (res.pass ? 'pass' : res.status === 'timeout' ? 'timeout' : 'fail') : '';
       function kv(k, v, c) {
-        return U.el('div.row', null, [U.el('span.k', { text: k }), U.el('span.v' + (v ? '' : '.empty') + (c ? '.' + c : ''), { text: v || 'vuoto' })]);
+        return U.el('div.row', null, [U.el('span.k', { text: k }), U.el('span.v' + (v ? '' : '.empty') + (c ? '.' + c : ''), { text: v || T('vuoto') })]);
       }
       var got = null;
       if (res && !res.pass) {
-        got = res.status === 'timeout' ? kv('Ottenuto', 'non si ferma entro ' + U.fmt(settings.verifyMaxSteps) + ' passi', 'bad') : kv('Ottenuto', res.output, 'bad');
+        got = res.status === 'timeout' ? kv(T('Ottenuto'), T('non si ferma entro ') + U.fmt(settings.verifyMaxSteps) + T(' passi'), 'bad') : kv(T('Ottenuto'), res.output, 'bad');
       }
       var right = U.el('div', { style: 'display:flex;align-items:center;gap:4px' }, [
         res ? U.el('span.steps', { text: U.plural(res.steps, 'passo', 'passi') }) : null,
-        isEx ? null : U.button('', { cls: 'icon-btn sm del', icon: 'trash', title: 'Elimina questo caso', onclick: function (e) {
+        isEx ? null : U.button('', { cls: 'icon-btn sm del', icon: 'trash', title: T('Elimina questo caso'), onclick: function (e) {
           e.stopPropagation();
           tests.splice(i, 1);
           results = null;
@@ -679,19 +680,19 @@
           verifySoon();
         } })
       ]);
-      list.appendChild(U.el('div.test' + (cls ? '.' + cls : ''), { title: 'Carica questo nastro', onclick: function () { loadTest(t); } }, [
+      list.appendChild(U.el('div.test' + (cls ? '.' + cls : ''), { title: T('Carica questo nastro'), onclick: function () { loadTest(t); } }, [
         U.el('span.st', null, [U.icon(res ? (res.pass ? 'check' : res.status === 'timeout' ? 'alert' : 'x') : 'right')]),
-        U.el('div.io', null, [kv('Nastro', t.input), kv('Atteso', t.expected, res && res.pass ? 'good' : ''), got]),
+        U.el('div.io', null, [kv(T('Nastro'), t.input), kv(T('Atteso'), t.expected, res && res.pass ? 'good' : ''), got]),
         right
       ]));
     });
     if (!tests.length) {
-      list.appendChild(U.el('p.muted.small', { text: 'Nessun caso di prova. Aggiungine uno qui sotto: il nastro di partenza e il risultato che ti aspetti.' }));
+      list.appendChild(U.el('p.muted.small', { text: T('Nessun caso di prova. Aggiungine uno qui sotto: il nastro di partenza e il risultato che ti aspetti.') }));
     }
     pane.appendChild(list);
     if (!isEx) {
-      var inIn = U.el('input.field', { type: 'text', placeholder: 'Nastro', 'aria-label': 'Nastro di partenza', spellcheck: 'false', autocomplete: 'off' });
-      var outIn = U.el('input.field', { type: 'text', placeholder: 'Risultato atteso', 'aria-label': 'Risultato atteso', spellcheck: 'false', autocomplete: 'off' });
+      var inIn = U.el('input.field', { type: 'text', placeholder: T('Nastro'), 'aria-label': T('Nastro di partenza'), spellcheck: 'false', autocomplete: 'off' });
+      var outIn = U.el('input.field', { type: 'text', placeholder: T('Risultato atteso'), 'aria-label': T('Risultato atteso'), spellcheck: 'false', autocomplete: 'off' });
       var add = function () {
         tests.push({ input: norm(inIn.value), expected: norm(outIn.value) });
         results = null;
@@ -705,18 +706,18 @@
         inp.style.textTransform = settings.caseSensitive ? 'none' : 'uppercase';
         inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add(); } });
       });
-      var row = U.el('div.test-add', null, [inIn, outIn, U.button('', { cls: 'pill-btn', icon: 'plus', title: 'Aggiungi il caso di prova', onclick: add })]);
+      var row = U.el('div.test-add', null, [inIn, outIn, U.button('', { cls: 'pill-btn', icon: 'plus', title: T('Aggiungi il caso di prova'), onclick: add })]);
       pane.appendChild(row);
       var cur = doc.rec.inputs[0] || '';
       if (cur && run && run.halted) {
         var out = run.result().outputs[0];
         pane.appendChild(U.el('p.small.muted', null, [
-          'Suggerimento: il nastro attuale ',
+          T('Suggerimento: il nastro attuale '),
           U.el('code', { text: cur }),
-          ' dà ',
-          U.el('code', { text: out || 'vuoto' }),
+          T(' dà '),
+          U.el('code', { text: out || T('vuoto') }),
           '. ',
-          U.el('button.link-btn', { type: 'button', text: 'Aggiungilo come caso di prova', style: 'border:0;background:none;color:var(--acc);font-weight:600;padding:0;cursor:pointer', onclick: function () {
+          U.el('button.link-btn', { type: 'button', text: T('Aggiungilo come caso di prova'), style: 'border:0;background:none;color:var(--acc);font-weight:600;padding:0;cursor:pointer', onclick: function () {
             tests.push({ input: cur, expected: out });
             results = null;
             touch();
@@ -803,7 +804,7 @@
         var csr = p.sourceRules[p.rules[clash].source];
         if (csr.rules.length === 1) {
           applyEdits([{ from: csr.from, to: csr.to, text: text }]);
-          U.toast('Regola sostituita alla riga ' + (csr.line + 1), 'ok');
+          U.toast(T('Regola sostituita alla riga ') + (csr.line + 1), 'ok');
           return true;
         }
       }
@@ -825,14 +826,14 @@
         line = trimmed ? trimmed.split('\n').length : 0;
       }
       editor.reveal(line, false);
-      U.toast('Regola aggiunta alla riga ' + (line + 1), 'ok');
+      U.toast(T('Regola aggiunta alla riga ') + (line + 1), 'ok');
       return true;
     },
     updateRule: function (ri, rule) {
       var p = program;
       var r = p.rules[ri];
       var src = p.sourceRules[r.source];
-      if (src.rules.length > 1) { return 'Questa regola è scritta con una classe: modificala nel codice.'; }
+      if (src.rules.length > 1) { return T('Questa regola è scritta con una classe: modificala nel codice.'); }
       var code = editor.getValue();
       var edits = [{ from: src.from, to: src.to, text: ruleTextFor(rule) }];
       var clash = p.active.find(function (x) { return x !== ri && sameKey(p.rules[x], rule); });
@@ -846,17 +847,17 @@
     deleteRule: function (ri) {
       var p = program;
       var src = p.sourceRules[p.rules[ri].source];
-      if (src.rules.length > 1) { viewsApp.gotoRule(ri); U.toast('Regola scritta con una classe: modificala nel codice', 'info'); return; }
+      if (src.rules.length > 1) { viewsApp.gotoRule(ri); U.toast(T('Regola scritta con una classe: modificala nel codice'), 'info'); return; }
       applyEdits([removalEdit(editor.getValue(), src)]);
-      U.toast(isMobile() ? 'Regola eliminata' : 'Regola eliminata (Ctrl+Z per annullare)', 'ok');
+      U.toast(isMobile() ? T('Regola eliminata') : T('Regola eliminata (Ctrl+Z per annullare)'), 'ok');
     },
     renameState: function (name) {
-      if (name === E.INITIAL_STATE) { U.toast('Lo stato 0 è quello iniziale: il suo nome non si può cambiare', 'info'); return; }
-      U.prompt('Rinomina lo stato', 'Nuovo nome per lo stato «' + E.showState(name) + '»:', E.showState(name), function (v) {
+      if (name === E.INITIAL_STATE) { U.toast(T('Lo stato 0 è quello iniziale: il suo nome non si può cambiare'), 'info'); return; }
+      U.prompt(T('Rinomina lo stato'), T('Nuovo nome per lo stato «') + E.showState(name) + '»:', E.showState(name), function (v) {
         var problem = TMS.stateNameProblem(v);
         if (problem) { return problem; }
         var nn = norm(v);
-        if (nn !== name && program.stateIndex.has(nn)) { return 'Esiste già uno stato con questo nome.'; }
+        if (nn !== name && program.stateIndex.has(nn)) { return T('Esiste già uno stato con questo nome.'); }
         return '';
       }).then(function (v) {
         if (v == null) { return; }
@@ -877,8 +878,8 @@
         });
         if (doc.rec.layout[name]) { doc.rec.layout[nn] = doc.rec.layout[name]; delete doc.rec.layout[name]; }
         applyEdits(edits);
-        if (skipped) { U.toast('Alcune regole usano lo stato dentro una classe: controllale nel codice', 'info'); }
-        else { U.toast('Stato rinominato in ' + E.showState(nn), 'ok'); }
+        if (skipped) { U.toast(T('Alcune regole usano lo stato dentro una classe: controllale nel codice'), 'info'); }
+        else { U.toast(T('Stato rinominato in ') + E.showState(nn), 'ok'); }
       });
     },
     deleteState: function (name) {
@@ -888,9 +889,9 @@
       });
       var singles = involved.filter(function (sr) { return sr.rules.length === 1; });
       var classes = involved.length - singles.length;
-      U.confirm('Eliminare lo stato «' + E.showState(name) + '»?',
-        (singles.length ? 'Verranno eliminate ' + U.plural(singles.length, 'regola', 'regole') + ' che partono da questo stato o ci arrivano.' : 'Nessuna regola da eliminare.') +
-        (classes ? ' Le regole scritte con una classe vanno modificate nel codice.' : ''), 'Elimina', true).then(function (ok) {
+      U.confirm(T('Eliminare lo stato «') + E.showState(name) + '»?',
+        (singles.length ? T('Verranno eliminate ') + U.plural(singles.length, 'regola', 'regole') + T(' che partono da questo stato o ci arrivano.') : T('Nessuna regola da eliminare.')) +
+        (classes ? T(' Le regole scritte con una classe vanno modificate nel codice.') : ''), T('Elimina'), true).then(function (ok) {
         if (!ok) { return; }
         var code = editor.getValue();
         delete doc.rec.layout[name];
@@ -969,11 +970,11 @@
     });
     var next = lines.join('\n');
     if (next === code) {
-      U.toast(p.errors.length ? 'Le righe con errori non sono state toccate' : 'Le quintuple sono già in colonna', 'info');
+      U.toast(p.errors.length ? T('Le righe con errori non sono state toccate') : T('Le quintuple sono già in colonna'), 'info');
       return;
     }
     editCode(next);
-    U.toast('Quintuple allineate in colonna', 'ok');
+    U.toast(T('Quintuple allineate in colonna'), 'ok');
   }
 
   /* ================= views & panels ================= */
@@ -1005,30 +1006,30 @@
     host.innerHTML = '';
     var v = appEl.dataset.view;
     if (v === 'diagram') {
-      host.appendChild(U.button('', { cls: 'icon-btn sm', icon: 'layout', title: 'Riordina il diagramma', onclick: function () { diagram.relayout(); } }));
-      host.appendChild(U.button('', { cls: 'icon-btn sm', icon: 'download', title: 'Esporta il diagramma come immagine', onclick: function (e) {
+      host.appendChild(U.button('', { cls: 'icon-btn sm', icon: 'layout', title: T('Riordina il diagramma'), onclick: function () { diagram.relayout(); } }));
+      host.appendChild(U.button('', { cls: 'icon-btn sm', icon: 'download', title: T('Esporta il diagramma come immagine'), onclick: function (e) {
         U.openMenu(e.currentTarget, [
-          { label: 'Immagine SVG', icon: 'image', action: exportSVG },
-          { label: 'Immagine PNG', icon: 'image', action: exportPNG }
+          { label: T('Immagine SVG'), icon: 'image', action: exportSVG },
+          { label: T('Immagine PNG'), icon: 'image', action: exportPNG }
         ]);
       } }));
     } else if (v === 'table') {
-      host.appendChild(U.el('span.tool-note', { text: 'Clicca una casella per aggiungere o cambiare una regola' }));
+      host.appendChild(U.el('span.tool-note', { text: T('Clicca una casella per aggiungere o cambiare una regola') }));
     } else if (v === 'trace') {
-      host.appendChild(U.el('span.tool-note', { text: 'Clicca una riga per andare a quel passo' }));
+      host.appendChild(U.el('span.tool-note', { text: T('Clicca una riga per andare a quel passo') }));
     }
   }
 
-  function safeFileName(s) { return (s || 'programma').replace(/[\\/:*?"<>|]+/g, '-').trim() || 'programma'; }
+  function safeFileName(s) { return (s || T('programma')).replace(/[\\/:*?"<>|]+/g, '-').trim() || T('programma'); }
 
   function exportSVG() {
     var out = diagram.exportSVG();
-    U.download(safeFileName(docName()) + ' - diagramma.svg', out.text, 'image/svg+xml');
+    U.download(safeFileName(docName()) + T(' - diagramma.svg'), out.text, 'image/svg+xml');
   }
   function exportPNG() {
     diagram.exportPNG().then(function (blob) {
-      U.download(safeFileName(docName()) + ' - diagramma.png', blob);
-    }, function () { U.toast('Esportazione non riuscita', 'err'); });
+      U.download(safeFileName(docName()) + T(' - diagramma.png'), blob);
+    }, function () { U.toast(T('Esportazione non riuscita'), 'err'); });
   }
 
   function downloadCode() {
@@ -1045,11 +1046,11 @@
         U.el('span.tag', { text: ex.tag }),
         U.el('h3', { text: ex.title, style: 'padding-right:64px' }),
         U.el('p', { text: ex.description }),
-        U.el('div.mini', null, [U.el('span', { text: inputs.filter(Boolean).join(' · ') || 'nastro vuoto' }), U.el('span.arr', { text: '→' }), U.el('span.out', { text: ex.expected == null ? '…' : (ex.expected || 'vuoto') })])
+        U.el('div.mini', null, [U.el('span', { text: inputs.filter(Boolean).join(' · ') || T('nastro vuoto') }), U.el('span.arr', { text: '→' }), U.el('span.out', { text: ex.expected == null ? '…' : (ex.expected || T('vuoto')) })])
       ]));
     });
-    U.openDialog('Esempi', U.el('div', null, [
-      U.el('p.lead', { text: 'Macchine pronte e commentate, dalle più semplici alle più furbe. Si aprono come copia: puoi cambiarle come vuoi.' }),
+    U.openDialog(T('Esempi'), U.el('div', null, [
+      U.el('p.lead', { text: T('Macchine pronte e commentate, dalle più semplici alle più furbe. Si aprono come copia: puoi cambiarle come vuoi.') }),
       grid
     ]));
   }
@@ -1073,8 +1074,8 @@
     var list = TMS.exercises.list;
     var solved = list.filter(function (e) { return exState[e.id] && exState[e.id].solved; }).length;
     var body = U.el('div');
-    body.appendChild(U.el('p.lead', { text: 'Ogni esercizio ha dei casi di prova: scrivi le quintuple, premi Verifica e il simulatore controlla il tuo programma, come in una gara.' }));
-    body.appendChild(U.el('div', { style: 'display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)' }, [U.el('span', { text: 'I tuoi progressi' }), U.el('b', { text: solved + ' su ' + list.length + ' risolti', style: 'color:var(--ink)' })]));
+    body.appendChild(U.el('p.lead', { text: T('Ogni esercizio ha dei casi di prova: scrivi le quintuple, premi Verifica e il simulatore controlla il tuo programma, come in una gara.') }));
+    body.appendChild(U.el('div', { style: 'display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)' }, [U.el('span', { text: T('I tuoi progressi') }), U.el('b', { text: solved + T(' su ') + list.length + T(' risolti'), style: 'color:var(--ink)' })]));
     var bar = U.el('div.progress-bar', null, [U.el('i', { style: 'width:' + (solved / list.length * 100) + '%' })]);
     body.appendChild(bar);
     [1, 2, 3].forEach(function (level) {
@@ -1084,23 +1085,23 @@
         var st = exState[ex.id];
         var started = st && st.code && st.code !== starterCode(ex);
         grid.appendChild(U.el('button.card' + (st && st.solved ? '.solved' : ''), { type: 'button', onclick: function () { U.closeDialog(); openExercise(ex.id); if (isMobile()) { setMtab('code'); } } }, [
-          st && st.solved ? U.el('span.done', { title: 'Risolto' }, [U.icon('check')]) : (started ? U.el('span.tag', { text: 'In corso' }) : null),
+          st && st.solved ? U.el('span.done', { title: T('Risolto') }, [U.icon('check')]) : (started ? U.el('span.tag', { text: T('In corso') }) : null),
           U.el('h3', { text: ex.title, style: 'padding-right:60px' }),
           U.el('p', { text: ex.summary }),
-          U.el('div.mini', null, [U.el('span', { text: ex.examples[0].input || 'vuoto' }), U.el('span.arr', { text: '→' }), U.el('span.out', { text: ex.examples[0].expected || 'vuoto' })])
+          U.el('div.mini', null, [U.el('span', { text: ex.examples[0].input || T('vuoto') }), U.el('span.arr', { text: '→' }), U.el('span.out', { text: ex.examples[0].expected || T('vuoto') })])
         ]));
       });
       body.appendChild(grid);
     });
-    U.openDialog('Esercizi', body);
+    U.openDialog(T('Esercizi'), body);
   }
 
   function openPrograms() {
     var body = U.el('div');
     body.appendChild(U.el('div.share-actions', { style: 'margin-bottom:14px' }, [
-      U.button('Nuovo programma', { cls: 'pill-btn primary', icon: 'plus', onclick: function () { U.closeDialog(); newProgram(); } }),
-      U.button('Apri un file…', { icon: 'upload', onclick: function () { U.closeDialog(); openFile(); } }),
-      U.button('Scarica questo', { icon: 'download', onclick: downloadCode })
+      U.button(T('Nuovo programma'), { cls: 'pill-btn primary', icon: 'plus', onclick: function () { U.closeDialog(); newProgram(); } }),
+      U.button(T('Apri un file…'), { icon: 'upload', onclick: function () { U.closeDialog(); openFile(); } }),
+      U.button(T('Scarica questo'), { icon: 'download', onclick: downloadCode })
     ]));
     var list = U.el('div.prog-list');
     programs.slice().sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); }).forEach(function (p) {
@@ -1111,10 +1112,10 @@
       }
       list.appendChild(U.el('div.prog' + (isCur ? '.current' : ''), { onclick: function () { U.closeDialog(); openProgram(p); } }, [
         U.icon(p.exampleId ? 'bulb' : 'file'),
-        U.el('div', { style: 'min-width:0' }, [U.el('div.nm', { text: p.name }), U.el('div.meta2', { text: U.timeAgo(p.updated || Date.now()) + ' · circa ' + U.plural(rules, 'regola', 'regole') })]),
+        U.el('div', { style: 'min-width:0' }, [U.el('div.nm', { text: p.name }), U.el('div.meta2', { text: U.timeAgo(p.updated || Date.now()) + T(' · circa ') + U.plural(rules, 'regola', 'regole') })]),
         U.el('div.acts', null, [
-          act('edit', 'Rinomina', function () {
-            U.prompt('Rinomina il programma', null, p.name).then(function (v) {
+          act('edit', T('Rinomina'), function () {
+            U.prompt(T('Rinomina il programma'), null, p.name).then(function (v) {
               if (!v) { openPrograms(); return; }
               p.name = v;
               if (isCur) { $('fileName').textContent = v; $('limTitle').textContent = v; document.title = v + ' · TMS2'; }
@@ -1122,14 +1123,14 @@
               openPrograms();
             });
           }),
-          act('dup', 'Duplica', function () {
-            var copy = newRecord(p.name + ' (copia)', p.code, p.inputs, { tests: JSON.parse(JSON.stringify(p.tests || [])), layout: JSON.parse(JSON.stringify(p.layout || {})) });
+          act('dup', T('Duplica'), function () {
+            var copy = newRecord(p.name + T(' (copia)'), p.code, p.inputs, { tests: JSON.parse(JSON.stringify(p.tests || [])), layout: JSON.parse(JSON.stringify(p.layout || {})) });
             programs.push(copy);
             touch();
             openPrograms();
           }),
-          act('trash', 'Elimina', function () {
-            U.confirm('Eliminare «' + p.name + '»?', 'Il programma verrà cancellato da questo browser.', 'Elimina', true).then(function (ok) {
+          act('trash', T('Elimina'), function () {
+            U.confirm(T('Eliminare «') + p.name + '»?', T('Il programma verrà cancellato da questo browser.'), T('Elimina'), true).then(function (ok) {
               if (!ok) { openPrograms(); return; }
               programs = programs.filter(function (x) { return x !== p; });
               if (isCur) {
@@ -1146,27 +1147,27 @@
     body.appendChild(list);
     var started = TMS.exercises.list.filter(function (ex) { var s = exState[ex.id]; return s && (s.solved || (s.code && s.code !== starterCode(ex))); });
     if (started.length) {
-      body.appendChild(U.el('div.group-title', { text: 'Esercizi', style: 'margin-top:20px' }));
+      body.appendChild(U.el('div.group-title', { text: T('Esercizi'), style: 'margin-top:20px' }));
       var exList = U.el('div.prog-list');
       started.forEach(function (ex) {
         var isCur = doc && doc.kind === 'exercise' && doc.id === ex.id;
         exList.appendChild(U.el('div.prog' + (isCur ? '.current' : ''), { onclick: function () { U.closeDialog(); openExercise(ex.id); } }, [
           U.icon(exState[ex.id].solved ? 'check' : 'target'),
-          U.el('div', null, [U.el('div.nm', { text: ex.title }), U.el('div.meta2', { text: (exState[ex.id].solved ? 'risolto' : 'in corso') + ' · ' + TMS.exercises.levels[ex.level] })])
+          U.el('div', null, [U.el('div.nm', { text: ex.title }), U.el('div.meta2', { text: (exState[ex.id].solved ? 'risolto' : T('in corso')) + ' · ' + TMS.exercises.levels[ex.level] })])
         ]));
       });
       body.appendChild(exList);
     }
-    body.appendChild(U.el('p.small.muted', { style: 'margin:16px 0 0', text: 'I programmi restano salvati in questo browser. Per portarli altrove scaricali o condividili con un link.' }));
-    U.openDialog('I miei programmi', body);
+    body.appendChild(U.el('p.small.muted', { style: 'margin:16px 0 0', text: T('I programmi restano salvati in questo browser. Per portarli altrove scaricali o condividili con un link.') }));
+    U.openDialog(T('I miei programmi'), body);
   }
 
   function newProgram() {
-    var rec = newRecord('Programma', '', ['']);
+    var rec = newRecord(T('Programma'), '', ['']);
     var n = 1;
     var names = new Set(programs.map(function (p) { return p.name; }));
-    while (names.has('Programma ' + n)) { n++; }
-    rec.name = 'Programma ' + n;
+    while (names.has(T('Programma ') + n)) { n++; }
+    rec.name = T('Programma ') + n;
     programs.push(rec);
     openProgram(rec);
     if (isMobile()) { setMtab('code'); }
@@ -1176,10 +1177,10 @@
   function openFile() {
     U.pickFile().then(function (f) {
       if (!f) { return; }
-      var rec = newRecord(f.name.replace(/\.[^.]+$/, '') || 'Programma', f.text.replace(/\r\n?/g, '\n'), ['']);
+      var rec = newRecord(f.name.replace(/\.[^.]+$/, '') || T('Programma'), f.text.replace(/\r\n?/g, '\n'), ['']);
       programs.push(rec);
       openProgram(rec);
-      U.toast('Aperto «' + rec.name + '»', 'ok');
+      U.toast(T('Aperto «') + rec.name + '»', 'ok');
     });
   }
 
@@ -1197,32 +1198,32 @@
       var qr = TMS.share.qrSvg(url);
       var input = U.el('input.field', { type: 'text', readonly: true, 'aria-label': 'Link', value: url });
       input.addEventListener('focus', function () { input.select(); });
-      var copyBtn = U.button('Copia', { cls: 'pill-btn primary', icon: 'copy', onclick: function () {
-        U.copy(url).then(function (ok) { U.toast(ok ? 'Link copiato' : 'Copia non riuscita: seleziona il link e copialo', ok ? 'ok' : 'err'); });
+      var copyBtn = U.button(T('Copia'), { cls: 'pill-btn primary', icon: 'copy', onclick: function () {
+        U.copy(url).then(function (ok) { U.toast(ok ? T('Link copiato') : T('Copia non riuscita: seleziona il link e copialo'), ok ? 'ok' : 'err'); });
       } });
       var left = U.el('div', { style: 'min-width:0' }, [
-        U.el('p.lead', { text: 'Chi apre il link trova questo programma con il suo nastro' + (data.tests ? ' e i casi di prova' : '') + '. Tutto è dentro il link: niente account, niente server.' }),
+        U.el('p.lead', { text: T('Chi apre il link trova questo programma con il suo nastro') + (data.tests ? T(' e i casi di prova') : '') + '. Tutto è dentro il link: niente account, niente server.' }),
         U.el('div.share-link', null, [input, copyBtn]),
         U.el('div.share-actions', null, [
-          qr ? U.button('QR a tutto schermo', { icon: 'qr', onclick: function () { showQrFull(qr, docName()); } }) : null,
-          navigator.share ? U.button('Invia…', { icon: 'share', onclick: function () { navigator.share({ title: docName() + ' · TMS2', url: url }).catch(function () {}); } }) : null,
-          U.button('Modalità LIM', { icon: 'present', onclick: function () { U.closeDialog(); setLim(true); } })
+          qr ? U.button(T('QR a tutto schermo'), { icon: 'qr', onclick: function () { showQrFull(qr, docName()); } }) : null,
+          navigator.share ? U.button(T('Invia…'), { icon: 'share', onclick: function () { navigator.share({ title: docName() + ' · TMS2', url: url }).catch(function () {}); } }) : null,
+          U.button(T('Modalità LIM'), { icon: 'present', onclick: function () { U.closeDialog(); setLim(true); } })
         ])
       ]);
       if (doc.kind === 'exercise') {
         var exUrl = location.href.split('#')[0] + '#e=' + doc.id;
         left.appendChild(U.el('div', { style: 'margin-top:18px' }, [
-          U.el('p.small.muted', { text: 'Per assegnare l\'esercizio alla classe, senza la tua soluzione:', style: 'margin:0 0 6px' }),
+          U.el('p.small.muted', { text: T('Per assegnare l\'esercizio alla classe, senza la tua soluzione:'), style: 'margin:0 0 6px' }),
           U.el('div.share-link', { style: 'margin:0' }, [
-            U.el('input.field', { type: 'text', readonly: true, value: exUrl, 'aria-label': 'Link all\'esercizio' }),
-            U.button('Copia', { icon: 'link', onclick: function () { U.copy(exUrl).then(function (ok) { U.toast(ok ? 'Link all\'esercizio copiato' : 'Copia non riuscita', ok ? 'ok' : 'err'); }); } })
+            U.el('input.field', { type: 'text', readonly: true, value: exUrl, 'aria-label': T('Link all\'esercizio') }),
+            U.button(T('Copia'), { icon: 'link', onclick: function () { U.copy(exUrl).then(function (ok) { U.toast(ok ? T('Link all\'esercizio copiato') : T('Copia non riuscita'), ok ? 'ok' : 'err'); }); } })
           ])
         ]));
       }
-      var right = qr ? U.el('div.qr', { html: qr, title: 'Inquadra con il telefono' }) : U.el('p.small.muted', { text: 'Il programma è troppo lungo per un codice QR: usa il link.', style: 'max-width:200px' });
-      U.openDialog('Condividi', U.el('div.share-box', null, [left, right]));
+      var right = qr ? U.el('div.qr', { html: qr, title: T('Inquadra con il telefono') }) : U.el('p.small.muted', { text: T('Il programma è troppo lungo per un codice QR: usa il link.'), style: 'max-width:200px' });
+      U.openDialog(T('Condividi'), U.el('div.share-box', null, [left, right]));
     }, function () {
-      U.toast('Non è stato possibile creare il link', 'err');
+      U.toast(T('Non è stato possibile creare il link'), 'err');
     });
   }
 
@@ -1231,7 +1232,7 @@
     box.innerHTML = '';
     box.appendChild(U.el('div.qr-box', { html: svgText }));
     box.appendChild(U.el('div', { text: title }));
-    box.appendChild(U.el('div', { text: 'Tocca per chiudere', style: 'font-size:13px;font-weight:500;opacity:.6' }));
+    box.appendChild(U.el('div', { text: T('Tocca per chiudere'), style: 'font-size:13px;font-weight:500;opacity:.6' }));
     box.hidden = false;
     box.onclick = function () { box.hidden = true; };
   }
@@ -1243,7 +1244,7 @@
       inp.addEventListener('change', function () { onchange(inp.checked); });
       return U.el('label.setting', null, [U.el('div.txt', null, [U.el('b', { text: title }), U.el('span', { text: desc })]), U.el('span.switch', null, [inp, U.el('i')])]);
     }
-    var size = U.el('input', { type: 'range', min: 12, max: 20, step: 1, value: settings.codeSize, 'aria-label': 'Dimensione del codice', style: 'width:140px' });
+    var size = U.el('input', { type: 'range', min: 12, max: 20, step: 1, value: settings.codeSize, 'aria-label': T('Dimensione del codice'), style: 'width:140px' });
     var sizeOut = U.el('output', { text: settings.codeSize + ' px', style: 'min-width:44px;text-align:right;font:600 12.5px var(--font-code)' });
     function sizeFill() { size.style.setProperty('--fill', ((settings.codeSize - 12) / 8 * 100) + '%'); }
     sizeFill();
@@ -1255,40 +1256,53 @@
       editor.remeasure();
       touch();
     });
-    var limit = U.el('select.field', { 'aria-label': 'Pausa dopo', style: 'font-family:var(--font-ui)' });
-    [[100000, '100.000 passi'], [1000000, '1 milione di passi'], [10000000, '10 milioni di passi']].forEach(function (o) {
+    var limit = U.el('select.field', { 'aria-label': T('Pausa dopo'), style: 'font-family:var(--font-ui)' });
+    [[100000, T('100.000 passi')], [1000000, T('1 milione di passi')], [10000000, T('10 milioni di passi')]].forEach(function (o) {
       var opt = U.el('option', { value: o[0], text: o[1] });
       if (o[0] === settings.maxSteps) { opt.selected = true; }
       limit.appendChild(opt);
     });
     limit.addEventListener('change', function () { settings.maxSteps = Number(limit.value); touch(); reset(); });
+    // Language: saved for TMS2 and for the M&S sites (same key), then the app starts again in it.
+    var langSel = U.el('select.field', { 'aria-label': 'Lingua · Language', style: 'font-family:var(--font-ui)' });
+    [['it', 'Italiano'], ['en', 'English']].forEach(function (o) {
+      var opt = U.el('option', { value: o[0], text: o[1] });
+      if (o[0] === TMS.lang) { opt.selected = true; }
+      langSel.appendChild(opt);
+    });
+    langSel.addEventListener('change', function () {
+      try { localStorage.setItem('ms-lang', langSel.value); } catch (e) {}
+      var u = new URL(location.href);
+      if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); location.replace(u.href); } else { location.reload(); }
+    });
     var body = U.el('div.settings', null, [
-      toggleRow('Distingui maiuscole e minuscole', 'Di solito tutto diventa maiuscolo, come nel simulatore della scuola. Attivalo per usare anche le minuscole come simboli diversi.', settings.caseSensitive, function (on) {
+      U.el('div.setting', null, [U.el('div.txt', null, [U.el('b', { text: 'Lingua · Language' }), U.el('span', { text: T('Il programma si riapre nella lingua scelta.') })]), langSel]),
+      toggleRow(T('Distingui maiuscole e minuscole'), T('Di solito tutto diventa maiuscolo, come nel simulatore della scuola. Attivalo per usare anche le minuscole come simboli diversi.'), settings.caseSensitive, function (on) {
         settings.caseSensitive = on;
         appEl.classList.toggle('case-sensitive', on);
         touch();
         $('tapeInputs').dataset.k = '';
         compile();
       }),
-      toggleRow('Tema chiaro', 'Più leggibile con tanta luce o sul proiettore.', document.documentElement.getAttribute('data-theme') === 'light', function (on) { setTheme(on ? 'light' : 'dark'); }),
-      toggleRow('Riduci le animazioni', 'Il nastro e il diagramma si aggiornano senza movimenti.', settings.reduceMotion, function (on) {
+      toggleRow(T('Tema chiaro'), T('Più leggibile con tanta luce o sul proiettore.'), document.documentElement.getAttribute('data-theme') === 'light', function (on) { setTheme(on ? 'light' : 'dark'); }),
+      toggleRow(T('Riduci le animazioni'), T('Il nastro e il diagramma si aggiornano senza movimenti.'), settings.reduceMotion, function (on) {
         settings.reduceMotion = on;
         document.body.classList.toggle('reduce-motion', on);
         touch();
       }),
-      U.el('div.setting', null, [U.el('div.txt', null, [U.el('b', { text: 'Dimensione del codice' }), U.el('span', { text: 'Il testo delle quintuple nell\'editor.' })]), size, sizeOut]),
-      U.el('div.setting', null, [U.el('div.txt', null, [U.el('b', { text: 'Metti in pausa dopo' }), U.el('span', { text: 'Se la macchina non si ferma, l\'esecuzione si interrompe e chiede se continuare.' })]), limit])
+      U.el('div.setting', null, [U.el('div.txt', null, [U.el('b', { text: T('Dimensione del codice') }), U.el('span', { text: T('Il testo delle quintuple nell\'editor.') })]), size, sizeOut]),
+      U.el('div.setting', null, [U.el('div.txt', null, [U.el('b', { text: T('Metti in pausa dopo') }), U.el('span', { text: T('Se la macchina non si ferma, l\'esecuzione si interrompe e chiede se continuare.') })]), limit])
     ]);
-    U.openDialog('Impostazioni', body, { narrow: true });
+    U.openDialog(T('Impostazioni'), body, { narrow: true });
   }
 
   function openShortcuts() {
     var rows = [
-      [['F5'], 'Esegui da capo'], [['Ctrl', 'Invio'], 'Esegui da capo, anche dall\'editor'],
-      [['Spazio'], 'Avvia o metti in pausa'], [['→'], 'Un passo avanti'], [['←'], 'Un passo indietro'],
-      [['Alt', '→'], 'Un passo avanti, anche dall\'editor'], [['Home'], 'Torna all\'inizio'], [['Fine'], 'Vai alla fine'],
-      [['Ctrl', '/'], 'Commenta o scommenta le righe'], [['Ctrl', 'S'], 'Scarica le quintuple'],
-      [['L'], 'Modalità LIM'], [['?'], 'Questo elenco'], [['Esc'], 'Chiudi finestre e menu']
+      [['F5'], T('Esegui da capo')], [['Ctrl', T('Invio')], T('Esegui da capo, anche dall\'editor')],
+      [[T('Spazio')], T('Avvia o metti in pausa')], [['→'], T('Un passo avanti')], [['←'], T('Un passo indietro')],
+      [['Alt', '→'], T('Un passo avanti, anche dall\'editor')], [['Home'], T('Torna all\'inizio')], [[T('Fine')], T('Vai alla fine')],
+      [['Ctrl', '/'], T('Commenta o scommenta le righe')], [['Ctrl', 'S'], T('Scarica le quintuple')],
+      [['L'], T('Modalità LIM')], [['?'], T('Questo elenco')], [['Esc'], T('Chiudi finestre e menu')]
     ];
     var grid = U.el('div.kbd-table');
     rows.forEach(function (r) {
@@ -1297,7 +1311,7 @@
       grid.appendChild(keys);
       grid.appendChild(U.el('span', { text: r[1] }));
     });
-    U.openDialog('Scorciatoie da tastiera', grid, { narrow: true });
+    U.openDialog(T('Scorciatoie da tastiera'), grid, { narrow: true });
   }
 
   function openAbout() {
@@ -1305,33 +1319,33 @@
     var body = U.el('div', null, [
       U.el('div.about', null, [logo, U.el('div', null, [
         U.el('h3', { text: 'TMS2 · Turing Machine Simulator 2', style: 'margin:0 0 6px;font:650 18px var(--font-display)' }),
-        U.el('p', { style: 'margin:0 0 10px;color:var(--ink-2)', text: 'Il simulatore di macchine di Turing per la scuola: quintuple, nastro animato, diagramma degli stati, esercizi con verifica. Funziona anche senza connessione e non raccoglie dati: i programmi restano nel tuo browser.' }),
-        U.el('p', { style: 'margin:0 0 10px;color:var(--ink-2)', html: 'Creato da <b>Earl Denver Balitaan Manalili</b> e <b>Davide Scozzi</b>. Il codice è open source, con licenza MIT.' })
+        U.el('p', { style: 'margin:0 0 10px;color:var(--ink-2)', text: T('Il simulatore di macchine di Turing per la scuola: quintuple, nastro animato, diagramma degli stati, esercizi con verifica. Funziona anche senza connessione e non raccoglie dati: i programmi restano nel tuo browser.') }),
+        U.el('p', { style: 'margin:0 0 10px;color:var(--ink-2)', html: T('Creato da <b>Earl Denver Balitaan Manalili</b> e <b>Davide Scozzi</b>. Il codice è open source, con licenza MIT.') })
       ])]),
-      U.el('p.small', { style: 'color:var(--ink-2)', html: 'Le quintuple si leggono esattamente come nel simulatore usato a scuola e nelle gare, <b>JSTMSimulator</b> di VittGam (turingsimulator.net, licenza MIT): stessa sintassi, stessi passi, stesso risultato.' }),
-      U.el('p.small.muted', { html: 'Caratteri: Geist e Geist Mono, Martian Mono e Unbounded, con licenza SIL Open Font License 1.1. Codici QR: libreria di Kazuhiko Arase (licenza MIT).' })
+      U.el('p.small', { style: 'color:var(--ink-2)', html: T('Le quintuple si leggono esattamente come nel simulatore usato a scuola e nelle gare, <b>JSTMSimulator</b> di VittGam (turingsimulator.net, licenza MIT): stessa sintassi, stessi passi, stesso risultato.') }),
+      U.el('p.small.muted', { html: T('Caratteri: Geist e Geist Mono, Martian Mono e Unbounded, con licenza SIL Open Font License 1.1. Codici QR: libreria di Kazuhiko Arase (licenza MIT).') })
     ]);
-    U.openDialog('Informazioni', body, { narrow: true });
+    U.openDialog(T('Informazioni'), body, { narrow: true });
   }
 
   function openMainMenu(anchor) {
     U.openMenu(anchor, [
-      { label: 'Nuovo programma', icon: 'plus', action: newProgram },
-      { label: 'I miei programmi', icon: 'folder', action: openPrograms },
-      { label: 'Apri un file…', icon: 'upload', action: openFile },
-      { label: 'Scarica le quintuple', icon: 'download', kbd: 'Ctrl S', action: downloadCode },
+      { label: T('Nuovo programma'), icon: 'plus', action: newProgram },
+      { label: T('I miei programmi'), icon: 'folder', action: openPrograms },
+      { label: T('Apri un file…'), icon: 'upload', action: openFile },
+      { label: T('Scarica le quintuple'), icon: 'download', kbd: 'Ctrl S', action: downloadCode },
       '-',
-      { label: 'Allinea le quintuple', icon: 'align', action: formatCode },
-      { label: 'Esporta il diagramma (SVG)', icon: 'image', action: exportSVG },
-      { label: 'Esporta il diagramma (PNG)', icon: 'image', action: exportPNG },
+      { label: T('Allinea le quintuple'), icon: 'align', action: formatCode },
+      { label: T('Esporta il diagramma (SVG)'), icon: 'image', action: exportSVG },
+      { label: T('Esporta il diagramma (PNG)'), icon: 'image', action: exportPNG },
       '-',
-      isMobile() ? { label: 'Esempi', icon: 'bulb', action: openExamples } : null,
-      isMobile() ? { label: 'Esercizi', icon: 'target', action: openExercises } : null,
-      isMobile() ? { label: 'Guida', icon: 'book', action: openGuide } : null,
+      isMobile() ? { label: T('Esempi'), icon: 'bulb', action: openExamples } : null,
+      isMobile() ? { label: T('Esercizi'), icon: 'target', action: openExercises } : null,
+      isMobile() ? { label: T('Guida'), icon: 'book', action: openGuide } : null,
       isMobile() ? '-' : null,
-      { label: 'Impostazioni', icon: 'gear', action: openSettings },
-      isMobile() ? null : { label: 'Scorciatoie da tastiera', icon: 'keyboard', kbd: '?', action: openShortcuts },
-      { label: 'Informazioni', icon: 'info', action: openAbout }
+      { label: T('Impostazioni'), icon: 'gear', action: openSettings },
+      isMobile() ? null : { label: T('Scorciatoie da tastiera'), icon: 'keyboard', kbd: '?', action: openShortcuts },
+      { label: T('Informazioni'), icon: 'info', action: openAbout }
     ].filter(function (x) { return x !== null; }));
   }
 
@@ -1359,12 +1373,12 @@
         rec.inputs = inputs;
         rec.updated = Date.now();
       } else {
-        rec = newRecord('Prova dalla guida', t.code, inputs, { exampleId: 'guida' });
+        rec = newRecord(T('Prova dalla guida'), t.code, inputs, { exampleId: 'guida' });
         programs.push(rec);
       }
       openProgram(rec);
       if (isMobile()) { closeGuide(); }
-      U.toast('Programma caricato: premi ▶ per vederlo lavorare', 'info');
+      U.toast(T('Programma caricato: premi ▶ per vederlo lavorare'), 'info');
     });
   }
 
@@ -1391,7 +1405,7 @@
 
   function toggleFullscreen() {
     if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); }
-    else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen().catch(function () { U.toast('Schermo intero non disponibile', 'err'); }); }
+    else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen().catch(function () { U.toast(T('Schermo intero non disponibile'), 'err'); }); }
   }
 
   /* ================= wiring ================= */
@@ -1451,12 +1465,12 @@
     // Quick symbols for phones and tablets.
     var keybar = $('keybar');
     ['(', ')', ',', '-', '<', '>', '#', '[', ']', '..', '\\'].forEach(function (k) {
-      var b = U.el('button', { type: 'button', text: k, title: 'Inserisci ' + k });
+      var b = U.el('button', { type: 'button', text: k, title: T('Inserisci ') + k });
       b.addEventListener('pointerdown', function (e) { e.preventDefault(); });
       b.addEventListener('click', function () { editor.insertAtCaret(k); });
       keybar.appendChild(b);
     });
-    var tpl = U.el('button.w', { type: 'button', text: 'Regola', title: 'Inserisci una quintupla da completare' });
+    var tpl = U.el('button.w', { type: 'button', text: T('Regola'), title: T('Inserisci una quintupla da completare') });
     tpl.addEventListener('pointerdown', function (e) { e.preventDefault(); });
     tpl.addEventListener('click', function () { editor.insertAtCaret('(0, -, 0, -, >)'); });
     keybar.insertBefore(tpl, keybar.firstChild);
@@ -1617,7 +1631,7 @@
     if (shared) {
       clearHash();
       return shared.then(importShared, function () {
-        U.toast('Il link non è valido o è incompleto', 'err');
+        U.toast(T('Il link non è valido o è incompleto'), 'err');
         if (first) { openInitial(); }
       });
     }
@@ -1627,7 +1641,7 @@
         if (isMobile()) { setMtab('code'); }
         return Promise.resolve();
       }
-      U.toast('Esercizio non trovato', 'err');
+      U.toast(T('Esercizio non trovato'), 'err');
     }
     if (sampleMatch) {
       var tapeMatch = /[#&]nastro=([^&]*)/.exec(location.hash);
@@ -1637,10 +1651,10 @@
         var input = null;
         if (tapeMatch) { try { input = decodeURIComponent(tapeMatch[1]); } catch (err) { input = null; } }
         loadExample(sample, input);
-        U.toast(sample.title + ': premi Esegui', 'ok');
+        U.toast(sample.title + T(': premi Esegui'), 'ok');
         return Promise.resolve();
       }
-      U.toast('Esempio non trovato', 'err');
+      U.toast(T('Esempio non trovato'), 'err');
     }
     if (first) { openInitial(); }
     return Promise.resolve();
@@ -1650,26 +1664,26 @@
     if (typeof data.caseSensitive === 'boolean' && data.caseSensitive !== settings.caseSensitive) {
       settings.caseSensitive = data.caseSensitive;
       appEl.classList.toggle('case-sensitive', data.caseSensitive);
-      U.toast(data.caseSensitive ? 'Questo programma distingue maiuscole e minuscole' : 'Maiuscole e minuscole tornano uguali', 'info');
+      U.toast(data.caseSensitive ? T('Questo programma distingue maiuscole e minuscole') : T('Maiuscole e minuscole tornano uguali'), 'info');
     }
     if (data.exercise && TMS.exercises.byId(data.exercise)) {
       openExercise(data.exercise);
       var mine = doc.rec.code;
       if (data.code === mine) { return; }
-      if (!mine.trim() || mine === starterCode(doc.ex)) { setCode(data.code); U.toast('Soluzione aperta dal link', 'ok'); return; }
-      U.confirm('Sostituire il tuo codice?', 'Il link contiene una soluzione per «' + doc.ex.title + '». Vuoi metterla al posto del tuo codice per questo esercizio?', 'Sostituisci').then(function (ok) {
+      if (!mine.trim() || mine === starterCode(doc.ex)) { setCode(data.code); U.toast(T('Soluzione aperta dal link'), 'ok'); return; }
+      U.confirm(T('Sostituire il tuo codice?'), T('Il link contiene una soluzione per «') + doc.ex.title + T('». Vuoi metterla al posto del tuo codice per questo esercizio?'), T('Sostituisci')).then(function (ok) {
         if (ok) { setCode(data.code); }
       });
       return;
     }
     var inputs = Array.isArray(data.inputs) ? data.inputs.map(function (s) { return String(s == null ? '' : s); }) : [''];
-    var rec = newRecord(String(data.name || 'Programma condiviso').slice(0, 80), String(data.code), inputs);
+    var rec = newRecord(String(data.name || T('Programma condiviso')).slice(0, 80), String(data.code), inputs);
     if (Array.isArray(data.tests)) {
       rec.tests = data.tests.filter(function (t) { return t && typeof t === 'object'; }).map(function (t) { return { input: String(t.input || ''), expected: String(t.expected || '') }; });
     }
     programs.push(rec);
     openProgram(rec);
-    U.toast('Programma aperto dal link', 'ok');
+    U.toast(T('Programma aperto dal link'), 'ok');
   }
 
   function openInitial() {
@@ -1743,5 +1757,6 @@
     loadExample: function (id) { var ex = TMS.examples.find(function (x) { return x.id === id; }); if (ex) { loadExample(ex); } }
   };
 
+  if (TMS.translatePage) { TMS.translatePage(document.body); }
   boot();
 })();

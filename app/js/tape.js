@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   var TMS = window.TMS = window.TMS || {};
+  var T = TMS.T || function (s) { return s; };
   var U = TMS.util;
   var BLANK = 32;
 
@@ -54,7 +55,7 @@
     if (t === 0) {
       row.reader = U.el('div.reader', null, [
         U.el('div.reader-box', null, [
-          U.el('div', null, [U.el('div.reader-lbl', { text: 'Stato' })]),
+          U.el('div', null, [U.el('div.reader-lbl', { text: T('Stato') })]),
           row.stateEl = U.el('div.reader-state', { text: '0' }),
           U.icon('flag', 'reader-flag')
         ]),
@@ -63,9 +64,9 @@
       row.frame.appendChild(row.reader);
     }
     if (k > 1) { row.el.appendChild(U.el('div.tape-tag', { text: 'N' + (t + 1) })); }
-    var left = U.el('button.tape-nav.l', { type: 'button', title: 'Guarda a sinistra', onclick: function () { self.scrollBy(row, -5); } }, [U.icon('left')]);
-    var right = U.el('button.tape-nav.r', { type: 'button', title: 'Guarda a destra', onclick: function () { self.scrollBy(row, 5); } }, [U.icon('right')]);
-    row.recenter = U.el('button.recenter', { type: 'button', hidden: true, text: 'Torna alla testina', onclick: function () { self.recenter(row); } });
+    var left = U.el('button.tape-nav.l', { type: 'button', title: T('Guarda a sinistra'), onclick: function () { self.scrollBy(row, -5); } }, [U.icon('left')]);
+    var right = U.el('button.tape-nav.r', { type: 'button', title: T('Guarda a destra'), onclick: function () { self.scrollBy(row, 5); } }, [U.icon('right')]);
+    row.recenter = U.el('button.recenter', { type: 'button', hidden: true, text: T('Torna alla testina'), onclick: function () { self.recenter(row); } });
     row.el.appendChild(left);
     row.el.appendChild(right);
     row.el.appendChild(row.recenter);

@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   var TMS = window.TMS = window.TMS || {};
+  var T = TMS.T || function (s) { return s; };
   var U = TMS.util;
   var E = TMS.engine;
 
@@ -60,11 +61,11 @@
     });
 
     var table = U.el('table.tm-table');
-    var head = U.el('tr', null, [U.el('th.corner', { text: k === 1 ? 'stato \\ letto' : 'letto →' })]);
+    var head = U.el('tr', null, [U.el('th.corner', { text: k === 1 ? T('stato \\ letto') : T('letto →') })]);
     this.cols = new Map();
     columns.forEach(function (read) {
       var blank = read.every(function (s) { return s === ' '; });
-      var th = U.el('th' + (blank ? '.blank' : ''), { text: read.map(sym).join(' '), title: blank ? 'Cella vuota' : null });
+      var th = U.el('th' + (blank ? '.blank' : ''), { text: read.map(sym).join(' '), title: blank ? T('Cella vuota') : null });
       self.cols.set(key(read), th);
       head.appendChild(th);
     });
@@ -73,18 +74,18 @@
     this.rows = new Map();
     this.cells = new Map();
     p.states.forEach(function (s) {
-      var tr = U.el('tr', null, [U.el('th', { text: E.showState(s), title: s === E.INITIAL_STATE ? 'Stato iniziale' : null })]);
+      var tr = U.el('tr', null, [U.el('th', { text: E.showState(s), title: s === E.INITIAL_STATE ? T('Stato iniziale') : null })]);
       columns.forEach(function (read) {
         var ck = s + '\u0001' + key(read);
         var ri = byCell.get(ck);
         var td;
         if (ri == null) {
-          td = U.el('td.empty', { title: 'Nessuna regola: qui la macchina si ferma. Clicca per aggiungerne una.' });
+          td = U.el('td.empty', { title: T('Nessuna regola: qui la macchina si ferma. Clicca per aggiungerne una.') });
         } else {
           var r = p.rules[ri];
           var src = p.sourceRules[r.source];
           var cls = src && src.rules.length > 1;
-          td = U.el('td' + (cls ? '.class-rule' : ''), { title: 'Riga ' + (r.line + 1) + (cls ? ' · regola scritta con una classe' : '') }, [
+          td = U.el('td' + (cls ? '.class-rule' : ''), { title: T('Riga ') + (r.line + 1) + (cls ? T(' · regola scritta con una classe') : '') }, [
             U.el('span.n', { text: E.showState(r.next) }),
             U.el('span.c', { text: ' · ' }),
             U.el('span.w', { text: r.write.map(sym).join(' ') }),
@@ -105,9 +106,9 @@
     this.host.innerHTML = '';
     this.host.appendChild(table);
     this.host.appendChild(U.el('div.table-legend', null, [
-      U.el('span', null, ['In ogni casella: ', U.el('b', { text: 'nuovo stato · scrivo · movimento' })]),
-      U.el('span', { text: 'Casella vuota: la macchina si ferma' }),
-      p.sourceRules.some(function (sr) { return sr.rules.length > 1; }) ? U.el('span', null, [U.el('b', { text: '*' }), ' regola scritta con una classe']) : null
+      U.el('span', null, [T('In ogni casella: '), U.el('b', { text: T('nuovo stato · scrivo · movimento') })]),
+      U.el('span', { text: T('Casella vuota: la macchina si ferma') }),
+      p.sourceRules.some(function (sr) { return sr.rules.length > 1; }) ? U.el('span', null, [U.el('b', { text: '*' }), T(' regola scritta con una classe')]) : null
     ]));
     this.applyRun(false);
   };
@@ -157,7 +158,7 @@
       var src = p.sourceRules[r.source];
       if (src && src.rules.length > 1) {
         app.gotoRule(ri);
-        U.toast('Regola scritta con una classe: modificala nel codice (riga ' + (r.line + 1) + ')', 'info');
+        U.toast(T('Regola scritta con una classe: modificala nel codice (riga ') + (r.line + 1) + ')', 'info');
         return;
       }
       U.openPopover(at, TMS.ruleForm({

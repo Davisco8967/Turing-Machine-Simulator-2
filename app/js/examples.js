@@ -536,4 +536,16 @@
       ''
     ].join('\n')
   };
+
+  // English pages (i18n.js): titles, descriptions and comments in English.
+  if (TMS.lang === 'en' && TMS.T) {
+    TMS.examples.forEach(function (ex) {
+      ex.title = TMS.T(ex.title);
+      ex.description = TMS.T(ex.description);
+      ex.tag = TMS.T(ex.tag);
+      ex.code = TMS.code(ex.code);
+    });
+    TMS.welcome.name = TMS.T(TMS.welcome.name);
+    TMS.welcome.code = TMS.code(TMS.welcome.code);
+  }
 }(typeof self !== 'undefined' ? self : this));

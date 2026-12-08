@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   var TMS = window.TMS = window.TMS || {};
+  var T = TMS.T || function (s) { return s; };
   var U = TMS.util;
   var E = TMS.engine;
   var BLANK = E.BLANK_CODE;
@@ -26,7 +27,7 @@
     this.box = U.el('div.trace-canvas-box');
     this.canvas = U.el('canvas');
     this.tip = U.el('div.trace-tip', { hidden: true });
-    this.empty = U.el('div.dg-empty', null, [U.icon('trace'), U.el('b', { text: 'Ancora niente da mostrare' }), U.el('span', { text: 'Esegui la macchina: qui vedrai tutta la computazione, un passo per riga.' })]);
+    this.empty = U.el('div.dg-empty', null, [U.icon('trace'), U.el('b', { text: T('Ancora niente da mostrare') }), U.el('span', { text: T('Esegui la macchina: qui vedrai tutta la computazione, un passo per riga.') })]);
     this.box.appendChild(this.canvas);
     this.box.appendChild(this.tip);
     this.box.appendChild(this.empty);
@@ -157,14 +158,14 @@
     var run = this.run;
     this.head.innerHTML = '';
     if (run.rt.k > 1) {
-      var sel = U.el('select.field', { 'aria-label': 'Nastro', style: 'height:28px;font-family:var(--font-ui)' });
-      for (var t = 0; t < run.rt.k; t++) { sel.appendChild(U.el('option', { value: t, text: 'Nastro ' + (t + 1) })); }
+      var sel = U.el('select.field', { 'aria-label': T('Nastro'), style: 'height:28px;font-family:var(--font-ui)' });
+      for (var t = 0; t < run.rt.k; t++) { sel.appendChild(U.el('option', { value: t, text: T('Nastro ') + (t + 1) })); }
       sel.value = String(this.tape);
       sel.addEventListener('change', function () { self.tape = Number(sel.value); self.dirty = true; self.render(); });
       this.head.appendChild(sel);
     }
     var every = d.nRows > 1 ? d.total / (d.nRows - 1) : 1;
-    this.head.appendChild(U.el('span', { text: U.plural(d.total, 'passo', 'passi') + ' · celle da ' + d.lo + ' a ' + d.hi + (every > 1.01 ? ' · una riga ogni ' + U.fmt(Math.round(every)) + ' passi' : '') }));
+    this.head.appendChild(U.el('span', { text: U.plural(d.total, 'passo', 'passi') + T(' · celle da ') + d.lo + T(' a ') + d.hi + (every > 1.01 ? T(' · una riga ogni ') + U.fmt(Math.round(every)) + T(' passi') : '') }));
     var legend = U.el('span.legend');
     d.symbols.slice(0, 14).forEach(function (code) {
       var i = U.el('i');
@@ -172,7 +173,7 @@
       legend.appendChild(U.el('span.sw', null, [i, String.fromCharCode(code)]));
     });
     if (d.symbols.length > 14) { legend.appendChild(U.el('span.sw', { text: '+' + (d.symbols.length - 14) })); }
-    legend.appendChild(U.el('span.sw', null, [U.el('i', { style: 'background:var(--pink);height:3px;border-radius:2px' }), 'testina']));
+    legend.appendChild(U.el('span.sw', null, [U.el('i', { style: 'background:var(--pink);height:3px;border-radius:2px' }), T('testina')]));
     this.head.appendChild(legend);
   };
 
@@ -313,8 +314,8 @@
     var h = this.hit(e);
     if (!h) { this.tip.hidden = true; return; }
     var d = this.data;
-    var text = 'Passo ' + U.fmt(h.step) + ' · stato ' + E.showState(d.states[h.row]) + ' · testina in ' + d.heads[h.row];
-    if (h.pos != null) { text += ' · cella ' + h.pos + ': ' + (h.code === BLANK ? 'vuota' : String.fromCharCode(h.code)); }
+    var text = T('Passo ') + U.fmt(h.step) + T(' · stato ') + E.showState(d.states[h.row]) + T(' · testina in ') + d.heads[h.row];
+    if (h.pos != null) { text += T(' · cella ') + h.pos + ': ' + (h.code === BLANK ? T('vuota') : String.fromCharCode(h.code)); }
     this.tip.textContent = text;
     this.tip.hidden = false;
     var bw = this.box.clientWidth;

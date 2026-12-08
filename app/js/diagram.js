@@ -6,6 +6,7 @@
 (function () {
   'use strict';
   var TMS = window.TMS = window.TMS || {};
+  var T = TMS.T || function (s) { return s; };
   var U = TMS.util;
   var E = TMS.engine;
   var NODE_H = 52;
@@ -71,7 +72,7 @@
 
   DiagramView.prototype.build = function () {
     var self = this;
-    this.svg = U.svg('svg', { 'aria-label': 'Diagramma degli stati', role: 'img' });
+    this.svg = U.svg('svg', { 'aria-label': T('Diagramma degli stati'), role: 'img' });
     var defs = U.svg('defs');
     [['arrow', 'mk-normal'], ['arrow-last', 'mk-last'], ['arrow-sel', 'mk-sel']].forEach(function (m) {
       var marker = U.svg('marker', { id: 'dg-' + m[0], viewBox: '0 0 10 10', refX: '8.5', refY: '5', markerWidth: '8', markerHeight: '8', orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' });
@@ -95,15 +96,15 @@
     this.emptyEl = U.el('div.dg-empty', { hidden: true });
     this.host.appendChild(this.emptyEl);
     this.help = U.el('div.dg-help', null, [
-      U.el('span', null, [U.icon('hand'), 'Trascina gli stati']),
-      U.el('span', null, [U.icon('plus'), 'Trascina dal + per una nuova transizione']),
-      U.el('span', null, [U.icon('edit'), 'Clicca una freccia per modificarla'])
+      U.el('span', null, [U.icon('hand'), T('Trascina gli stati')]),
+      U.el('span', null, [U.icon('plus'), T('Trascina dal + per una nuova transizione')]),
+      U.el('span', null, [U.icon('edit'), T('Clicca una freccia per modificarla')])
     ]);
     this.host.appendChild(this.help);
     var zoom = U.el('div.dg-zoom', null, [
-      U.button('', { cls: 'icon-btn sm', icon: 'minus', title: 'Riduci', onclick: function () { self.zoomBy(1 / 1.25); } }),
-      U.button('', { cls: 'icon-btn sm', icon: 'fit', title: 'Adatta alla finestra', onclick: function () { self.fit(true); } }),
-      U.button('', { cls: 'icon-btn sm', icon: 'plus', title: 'Ingrandisci', onclick: function () { self.zoomBy(1.25); } })
+      U.button('', { cls: 'icon-btn sm', icon: 'minus', title: T('Riduci'), onclick: function () { self.zoomBy(1 / 1.25); } }),
+      U.button('', { cls: 'icon-btn sm', icon: 'fit', title: T('Adatta alla finestra'), onclick: function () { self.fit(true); } }),
+      U.button('', { cls: 'icon-btn sm', icon: 'plus', title: T('Ingrandisci'), onclick: function () { self.zoomBy(1.25); } })
     ]);
     this.host.appendChild(zoom);
 
@@ -306,7 +307,7 @@
       var shown = lines.slice(0, MAX_LABEL_LINES);
       var more = lines.length - shown.length;
       var texts = shown.map(function (l) { return l.r + '/' + l.w + ' ' + l.m; });
-      if (more > 0) { texts.push('+' + more + ' regole'); }
+      if (more > 0) { texts.push('+' + more + T(' regole')); }
       var lw = 0;
       texts.forEach(function (t) { lw = Math.max(lw, textWidth(t, labelFont)); });
       lw = Math.ceil(lw) + 16;
@@ -367,7 +368,7 @@
         edge.tspans.push({ el: t, rules: l.rules });
       });
       if (more > 0) {
-        text.appendChild(U.svg('tspan', { x: lx, dy: LABEL_LINE, 'class': 's', text: '+' + more + ' regole' }));
+        text.appendChild(U.svg('tspan', { x: lx, dy: LABEL_LINE, 'class': 's', text: '+' + more + T(' regole') }));
       }
       g.appendChild(text);
       edge.el = g;
@@ -380,7 +381,7 @@
     if (init) {
       var sx0 = init.x - init.w / 2 - 44;
       this.gEdges.appendChild(U.svg('path', { 'class': 'dg-start', d: 'M' + sx0 + ' ' + init.y + ' L' + (init.x - init.w / 2 - 4) + ' ' + init.y, 'marker-end': 'url(#dg-arrow)' }));
-      this.gEdges.appendChild(U.svg('text', { 'class': 'dg-start-lbl', x: sx0, y: init.y - 9, text: 'inizio' }));
+      this.gEdges.appendChild(U.svg('text', { 'class': 'dg-start-lbl', x: sx0, y: init.y - 9, text: T('inizio') }));
     }
 
     var finals = new Set(p.finalStates);
@@ -410,7 +411,7 @@
     this.emptyEl.hidden = !onlyInitial;
     if (onlyInitial) {
       this.emptyEl.innerHTML = '';
-      U.append(this.emptyEl, [U.icon('graph'), U.el('b', { text: 'Il diagramma si disegna da solo' }), U.el('span', { text: 'Scrivi le quintuple a sinistra, oppure trascina dal + dello stato 0 per creare la prima transizione.' })]);
+      U.append(this.emptyEl, [U.icon('graph'), U.el('b', { text: T('Il diagramma si disegna da solo') }), U.el('span', { text: T('Scrivi le quintuple a sinistra, oppure trascina dal + dello stato 0 per creare la prima transizione.') })]);
     }
     this.applyRun();
   };
@@ -589,7 +590,7 @@
     this.selected = null;
     U.closePopover();
     this.applyRun();
-    U.toast('Tocca lo stato di arrivo, oppure uno spazio vuoto per un nuovo stato', 'info');
+    U.toast(T('Tocca lo stato di arrivo, oppure uno spazio vuoto per un nuovo stato'), 'info');
   };
 
   /* ---------- popovers ---------- */
@@ -601,16 +602,16 @@
     this.applyRun();
     var out = (p.outgoing.get(node.name) || []).length;
     var notes = [];
-    if (node.name === E.INITIAL_STATE) { notes.push('È lo stato iniziale: la macchina parte da qui.'); }
-    if (p.finalStates.indexOf(node.name) !== -1) { notes.push('Nessuna regola esce da questo stato: se la macchina ci arriva, si ferma.'); }
-    if (!p.reachable.has(node.name)) { notes.push('Partendo dallo stato 0 non si arriva mai qui.'); }
+    if (node.name === E.INITIAL_STATE) { notes.push(T('È lo stato iniziale: la macchina parte da qui.')); }
+    if (p.finalStates.indexOf(node.name) !== -1) { notes.push(T('Nessuna regola esce da questo stato: se la macchina ci arriva, si ferma.')); }
+    if (!p.reachable.has(node.name)) { notes.push(T('Partendo dallo stato 0 non si arriva mai qui.')); }
     var box = U.el('div', null, [
-      U.el('h4', null, ['Stato', U.el('span.chip.chip-state', { text: stateLabel(node.name) })]),
-      U.el('p.pop-note', { text: (out ? U.plural(out, 'regola esce', 'regole escono') + ' da questo stato. ' : '') + notes.join(' ') }),
+      U.el('h4', null, [T('Stato'), U.el('span.chip.chip-state', { text: stateLabel(node.name) })]),
+      U.el('p.pop-note', { text: (out ? U.plural(out, T('regola esce'), T('regole escono')) + T(' da questo stato. ') : '') + notes.join(' ') }),
       U.el('div.pop-actions', { style: 'justify-content:flex-start;flex-wrap:wrap' }, [
-        U.button('Nuova transizione', { cls: 'pill-btn primary', icon: 'plus', onclick: function () { self.startConnect(node); } }),
-        U.button('Rinomina', { icon: 'edit', onclick: function () { U.closePopover(); self.app.renameState(node.name); } }),
-        out || this.hasIncoming(node.name) ? U.button('Elimina', { cls: 'pill-btn danger', icon: 'trash', onclick: function () { U.closePopover(); self.app.deleteState(node.name); } }) : null
+        U.button(T('Nuova transizione'), { cls: 'pill-btn primary', icon: 'plus', onclick: function () { self.startConnect(node); } }),
+        U.button(T('Rinomina'), { icon: 'edit', onclick: function () { U.closePopover(); self.app.renameState(node.name); } }),
+        out || this.hasIncoming(node.name) ? U.button(T('Elimina'), { cls: 'pill-btn danger', icon: 'trash', onclick: function () { U.closePopover(); self.app.deleteState(node.name); } }) : null
       ])
     ]);
     U.openPopover({ left: x, top: y, width: 0, height: 0 }, box, { onClose: function () { if (self.selected === 'n:' + node.name) { self.selected = null; self.applyRun(); } } });
@@ -634,9 +635,9 @@
       var r = p.rules[ri];
       var row = U.el('div.pop-rule', null, [
         U.el('span', { html: '<span style="color:var(--t-sym)">' + U.esc(l.r) + '</span><span style="color:var(--faint)"> / </span><span style="color:var(--t-sym)">' + U.esc(l.w) + '</span> <b style="color:var(--t-move)">' + U.esc(l.m) + '</b>' }),
-        U.el('span.ln', { text: 'riga ' + (r.line + 1) }),
-        l.cls ? null : U.button('', { cls: 'icon-btn sm', icon: 'edit', title: 'Modifica', onclick: function () { self.editRule(ri, x, y); } }),
-        U.button('', { cls: 'icon-btn sm', icon: l.cls ? 'right' : 'trash', title: l.cls ? 'Vai alla riga' : 'Elimina', onclick: function () {
+        U.el('span.ln', { text: T('riga ') + (r.line + 1) }),
+        l.cls ? null : U.button('', { cls: 'icon-btn sm', icon: 'edit', title: T('Modifica'), onclick: function () { self.editRule(ri, x, y); } }),
+        U.button('', { cls: 'icon-btn sm', icon: l.cls ? 'right' : 'trash', title: l.cls ? T('Vai alla riga') : T('Elimina'), onclick: function () {
           U.closePopover();
           if (l.cls) { self.app.gotoRule(ri); } else { self.app.deleteRule(ri); }
         } })
@@ -646,9 +647,9 @@
     var box = U.el('div', null, [
       U.el('h4', null, [U.el('span.chip.chip-state', { text: stateLabel(edge.from) }), U.icon('right'), U.el('span.chip.chip-state', { text: stateLabel(edge.to) })]),
       list,
-      edge.lines && edge.lines.some(function (l) { return l.cls; }) ? U.el('p.pop-note', { text: 'Le regole con una classe di caratteri, come [AB], si modificano nel codice.' }) : null,
+      edge.lines && edge.lines.some(function (l) { return l.cls; }) ? U.el('p.pop-note', { text: T('Le regole con una classe di caratteri, come [AB], si modificano nel codice.') }) : null,
       U.el('div.pop-actions', null, [
-        U.button('Aggiungi regola', { icon: 'plus', onclick: function () { self.askNewTransition(self.nodes.get(edge.from), self.nodes.get(edge.to), x, y); } })
+        U.button(T('Aggiungi regola'), { icon: 'plus', onclick: function () { self.askNewTransition(self.nodes.get(edge.from), self.nodes.get(edge.to), x, y); } })
       ])
     ]);
     U.openPopover({ left: x, top: y, width: 0, height: 0 }, box, { onClose: function () { if (self.selected === 'e:' + key) { self.selected = null; self.applyRun(); } } });
@@ -785,7 +786,7 @@
     var form = U.el('form.pop-form', { autocomplete: 'off' });
     var toChip = null;
     var title = U.el('h4', null, [
-      rule ? 'Modifica la regola' : 'Nuova regola',
+      rule ? T('Modifica la regola') : T('Nuova regola'),
       U.el('span.chip.chip-state', { text: stateLabel(opts.from) }),
       U.icon('right'),
       toChip = U.el('span.chip.chip-state', { text: opts.to != null ? stateLabel(opts.to) : '?' })
@@ -801,15 +802,15 @@
     var writeRow = U.el('div', { style: 'display:flex;gap:6px' });
     var moveRow = U.el('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' });
     for (var t = 0; t < k; t++) {
-      var ri = charInput(init ? init.read[t] : '', 'Simbolo letto' + (k > 1 ? ' sul nastro ' + (t + 1) : ''), t === 0 && !opts.preset);
-      var wi = charInput(init ? init.write[t] : '', 'Simbolo scritto' + (k > 1 ? ' sul nastro ' + (t + 1) : ''), t === 0 && !!opts.preset);
+      var ri = charInput(init ? init.read[t] : '', T('Simbolo letto') + (k > 1 ? T(' sul nastro ') + (t + 1) : ''), t === 0 && !opts.preset);
+      var wi = charInput(init ? init.write[t] : '', T('Simbolo scritto') + (k > 1 ? T(' sul nastro ') + (t + 1) : ''), t === 0 && !!opts.preset);
       reads.push(ri);
       writes.push(wi);
       readRow.appendChild(ri);
       writeRow.appendChild(wi);
-      var seg = U.el('div.seg', { role: 'radiogroup', 'aria-label': 'Movimento' + (k > 1 ? ' nastro ' + (t + 1) : '') });
+      var seg = U.el('div.seg', { role: 'radiogroup', 'aria-label': T('Movimento') + (k > 1 ? T(' nastro ') + (t + 1) : '') });
       var current = init ? init.move[t] : 1;
-      [[-1, '<', 'Sinistra'], [0, '-', 'Ferma'], [1, '>', 'Destra']].forEach(function (m) {
+      [[-1, '<', T('Sinistra')], [0, '-', T('Ferma')], [1, '>', T('Destra')]].forEach(function (m) {
         var b = U.el('button', { type: 'button', title: m[2], text: m[1], 'class': m[0] === current ? 'on' : '' });
         b.addEventListener('click', function () {
           seg.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
@@ -822,27 +823,27 @@
       moves.push(seg);
       moveRow.appendChild(seg);
     }
-    form.appendChild(U.el('div.pop-row', null, [U.el('label', { text: 'Leggo' }), readRow]));
-    form.appendChild(U.el('div.pop-row', null, [U.el('label', { text: 'Scrivo' }), writeRow]));
-    form.appendChild(U.el('div.pop-row', null, [U.el('label', { text: 'Mi sposto' }), moveRow]));
+    form.appendChild(U.el('div.pop-row', null, [U.el('label', { text: T('Leggo') }), readRow]));
+    form.appendChild(U.el('div.pop-row', null, [U.el('label', { text: T('Scrivo') }), writeRow]));
+    form.appendChild(U.el('div.pop-row', null, [U.el('label', { text: T('Mi sposto') }), moveRow]));
     var listId = 'states-' + Math.random().toString(36).slice(2, 7);
     var dl = U.el('datalist', { id: listId });
     p.states.forEach(function (s) { dl.appendChild(U.el('option', { value: stateLabel(s) })); });
-    var toInput = U.el('input.field', { type: 'text', list: listId, value: opts.to != null ? stateLabel(opts.to) : opts.toDefault != null ? stateLabel(opts.toDefault) : nextFreeState(p), 'aria-label': 'Stato di arrivo', style: 'width:120px' });
+    var toInput = U.el('input.field', { type: 'text', list: listId, value: opts.to != null ? stateLabel(opts.to) : opts.toDefault != null ? stateLabel(opts.toDefault) : nextFreeState(p), 'aria-label': T('Stato di arrivo'), style: 'width:120px' });
     toInput.addEventListener('input', check);
     function syncChip() { toChip.textContent = toInput.value.trim() ? (cs ? toInput.value.trim() : toInput.value.trim().toUpperCase()) : '?'; }
     toInput.addEventListener('input', syncChip);
     syncChip();
-    form.appendChild(U.el('div.pop-row', null, [U.el('label', { text: 'Vado in' }), U.el('div', null, [toInput, dl])]));
+    form.appendChild(U.el('div.pop-row', null, [U.el('label', { text: T('Vado in') }), U.el('div', null, [toInput, dl])]));
     var note = U.el('p.pop-note');
     form.appendChild(note);
     var actions = U.el('div.pop-actions');
     if (opts.onDelete) {
-      actions.appendChild(U.button('', { cls: 'icon-btn sm', icon: 'trash', title: 'Elimina la regola', onclick: function () { U.closePopover(); opts.onDelete(); } }));
+      actions.appendChild(U.button('', { cls: 'icon-btn sm', icon: 'trash', title: T('Elimina la regola'), onclick: function () { U.closePopover(); opts.onDelete(); } }));
       actions.appendChild(U.el('span.grow'));
     }
-    actions.appendChild(U.button('Annulla', { onclick: function () { U.closePopover(); } }));
-    var submit = U.el('button.pill-btn.primary', { type: 'submit' }, [U.icon('check'), rule ? 'Salva' : 'Aggiungi']);
+    actions.appendChild(U.button(T('Annulla'), { onclick: function () { U.closePopover(); } }));
+    var submit = U.el('button.pill-btn.primary', { type: 'submit' }, [U.icon('check'), rule ? T('Salva') : T('Aggiungi')]);
     actions.appendChild(submit);
     form.appendChild(actions);
 
@@ -860,8 +861,8 @@
       var v = values();
       var msg = '';
       var bad = false;
-      if (!v.next) { msg = 'Scrivi lo stato di arrivo.'; bad = true; }
-      else if (STATE_BAD.test(v.next)) { msg = 'Il nome di uno stato non può contenere spazi, trattini, virgole o parentesi.'; bad = true; }
+      if (!v.next) { msg = T('Scrivi lo stato di arrivo.'); bad = true; }
+      else if (STATE_BAD.test(v.next)) { msg = T('Il nome di uno stato non può contenere spazi, trattini, virgole o parentesi.'); bad = true; }
       else {
         var key = v.state + '\u0000' + v.read.join('\u0000');
         var clash = p.active.find(function (ri2) {
@@ -869,11 +870,11 @@
           return r2 !== rule && r2.state + '\u0000' + r2.read.join('\u0000') === key;
         });
         if (clash != null && (!rule || clash !== rule.index)) {
-          msg = 'C\'è già una regola per lo stato «' + stateLabel(v.state) + '» che legge «' + v.read.map(sym).join(', ') + '» (riga ' + (p.rules[clash].line + 1) + '): verrà sostituita.';
+          msg = T('C\'è già una regola per lo stato «') + stateLabel(v.state) + T('» che legge «') + v.read.map(sym).join(', ') + T('» (riga ') + (p.rules[clash].line + 1) + T('): verrà sostituita.');
         } else if (opts.newState || !p.stateIndex.has(v.next)) {
-          msg = p.stateIndex.has(v.next) ? '' : 'Verrà creato il nuovo stato «' + v.next + '».';
+          msg = p.stateIndex.has(v.next) ? '' : T('Verrà creato il nuovo stato «') + v.next + '».';
         } else {
-          msg = 'Lascia vuoto per la cella vuota (-).';
+          msg = T('Lascia vuoto per la cella vuota (-).');
         }
       }
       note.textContent = msg;
@@ -903,8 +904,8 @@
     return '(' + parts.join(', ') + ')';
   };
   TMS.stateNameProblem = function (name) {
-    if (!name) { return 'Scrivi un nome.'; }
-    if (STATE_BAD.test(name)) { return 'Il nome non può contenere spazi, trattini, virgole o parentesi.'; }
+    if (!name) { return T('Scrivi un nome.'); }
+    if (STATE_BAD.test(name)) { return T('Il nome non può contenere spazi, trattini, virgole o parentesi.'); }
     return '';
   };
 
