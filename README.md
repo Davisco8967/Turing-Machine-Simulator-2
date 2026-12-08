@@ -38,13 +38,18 @@ programmi restano salvati nel browser di chi li scrive.
 
 ## Come si usa
 
-È un sito statico: basta servire la cartella del progetto e aprire `app/`.
+È un sito statico: basta servire la cartella del progetto.
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Poi apri <http://localhost:8080/app/>.
+Poi apri <http://localhost:8080/> per la pagina di presentazione oppure
+<http://localhost:8080/app/> per il simulatore.
+
+La pagina di presentazione (`index.html`) usa lo stesso motore del
+simulatore: la macchina che conta in binario in cima alla pagina, la
+quintupla che si scompone scorrendo e gli esempi da provare girano davvero.
 
 ## Pubblicazione su GitHub Pages
 
@@ -60,6 +65,11 @@ su `main`.
 ## Struttura
 
 ```
+index.html            pagina di presentazione
+assets/
+  css/landing.css     stile della presentazione
+  js/landing.js       macchine e animazioni della presentazione
+  img/                schermate del simulatore
 app/
   index.html          pagina dell'applicazione
   css/app.css         stile (tema scuro e chiaro, telefono, LIM)
