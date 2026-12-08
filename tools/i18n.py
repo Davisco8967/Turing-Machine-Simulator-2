@@ -209,6 +209,15 @@ def build_page(it_page, en_page, cfg, missing):
         def one(am):
             return am.group(1) + fix_url(am.group(2), it_page, en_page, cfg) + am.group(3)
         tag = re.sub(r'(\s(?:href|src|poster|data-src|action)=")([^"]*)(")', one, tag)
+        def srcset(am):
+            parts = []
+            for item in am.group(2).split(','):
+                bits = item.strip().split(None, 1)
+                if bits:
+                    bits[0] = fix_url(bits[0], it_page, en_page, cfg)
+                    parts.append(' '.join(bits))
+            return am.group(1) + ', '.join(parts) + am.group(3)
+        tag = re.sub(r'(\ssrcset=")([^"]*)(")', srcset, tag)
         if re.search(r'property="og:url"|name="twitter:url"', tag):
             tag = re.sub(r'(\scontent=")([^"]*)(")', one, tag)
         return tag
