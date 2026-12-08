@@ -458,6 +458,26 @@ a { color: var(--acc); }
   pointer-events: none;
   transition: background .6s;
 }
+/* The stage takes at most about 60% of the column, so diagram, table and trace
+   always keep their space: with many tapes the tapes scroll inside it. The bar
+   under the stage can be dragged to share the space differently. */
+.stage { max-height: 62%; min-height: var(--stage-min, 0px); }
+.app.stage-sized .stage { height: var(--stage-h); max-height: calc(100% - 140px); }
+.stage > * { flex-shrink: 0; }
+.stage > .tapes { flex: 0 1 auto; min-height: calc(var(--cell-h) + 90px); overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
+.tape { flex: none; }
+.app.stage-sized .stage > .tapes { flex: 1 1 auto; }
+/* Four or more tapes: smaller cells, and the cell numbers only under the first tape. */
+body:not(.lim) .app.many .stage { --cell-w: 38px; --cell-h: 40px; }
+body:not(.lim) .app.many .stage > .tapes { gap: 8px; padding-top: 54px; }
+.app.many .tape:not(:first-child) { height: calc(var(--cell-h) + 6px); }
+.app.many .tape:not(:first-child) .idx { display: none; }
+.app.many .tape-inputs { gap: 6px; }
+.app.many .tape-input { flex-basis: 150px; height: 34px; }
+.app.many .tape-input input { font-size: 14px; }
+.hsplit { position: relative; z-index: 4; flex: none; height: 0; cursor: row-resize; outline: none; }
+.hsplit::before { content: ""; position: absolute; left: 0; right: 0; top: -5px; height: 10px; }
+.hsplit:hover::after, .hsplit.dragging::after, .hsplit:focus-visible::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--acc); opacity: .6; }
 .stage.halted .stage-glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--pink) 12%, transparent), transparent); }
 .stage-top { position: relative; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .tape-inputs { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; min-width: 0; }
@@ -708,7 +728,7 @@ input[type="range"]:disabled { opacity: .4; cursor: default; }
 
 /* ---------------- Views ---------------- */
 
-.views { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.views { position: relative; flex: 1; min-height: 120px; display: flex; flex-direction: column; }
 .view-tools { display: flex; align-items: center; gap: 2px; padding-bottom: 4px; }
 .view-tools .sep { width: 1px; height: 18px; background: var(--line-2); margin: 0 4px; }
 .view-tools .tool-note { color: var(--muted); font-size: 12px; margin-right: 6px; }
@@ -1209,8 +1229,10 @@ body.lim .stage-meta { display: none; }
     grid-template-areas: "top" "main" "side" "tabs";
   }
   .app .main { display: contents; }
-  .stage { grid-area: main; padding: 10px 12px 10px; }
-  .views { grid-area: side; }
+  .stage { grid-area: main; padding: 10px 12px 10px; max-height: 58dvh; }
+  .app.stage-sized .stage { height: auto; max-height: 58dvh; }
+  .hsplit { display: none; }
+  .views { grid-area: side; min-height: 0; }
   .side { grid-area: side; border-right: 0; }
   .splitter { display: none; }
   .mobile-tabs {
@@ -1245,6 +1267,7 @@ body.lim .stage-meta { display: none; }
   .stage-meta { display: none; }
   .tape-input { height: 36px; max-width: none; }
   .tape-input .lbl span { display: none; }
+  .app.many .tape-input { flex-basis: 96px; }
   .narration { font-size: 13px; margin-top: 6px; min-height: 30px; padding: 2px 4px; gap: 5px; }
   .chip { height: 22px; min-width: 22px; padding: 0 6px; font-size: 12.5px; }
   .transport { gap: 4px; margin-top: 2px; }

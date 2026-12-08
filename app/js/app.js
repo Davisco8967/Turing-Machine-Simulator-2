@@ -11,7 +11,7 @@
   /* Delay between steps for speed 0..10, like the school simulator; 11 is Max. */
   var SPEEDS = [1500, 1350, 1200, 1050, 900, 750, 600, 450, 300, 150, 40];
   var MAX_SPEED = 11;
-  var DEFAULTS = { theme: null, speed: 5, caseSensitive: false, maxSteps: 1000000, verifyMaxSteps: 100000, codeSize: 14, sideWidth: 0, view: 'diagram', reduceMotion: false };
+  var DEFAULTS = { theme: null, speed: 5, caseSensitive: false, maxSteps: 1000000, verifyMaxSteps: 100000, codeSize: 14, sideWidth: 0, stageHeight: 0, view: 'diagram', reduceMotion: false };
 
   var store = U.load();
   var settings = Object.assign({}, DEFAULTS, store.settings || {});
@@ -134,8 +134,9 @@
     var k = program.tapes;
     while (doc.rec.inputs.length < k) { doc.rec.inputs.push(''); }
     renderTapeInputs(k);
-    tapeView.setTapes(k);
     appEl.classList.toggle('multi', k > 1);
+    appEl.classList.toggle('many', k >= 4);
+    tapeView.setTapes(k);
     diagram.setProgram(program, doc.rec.layout);
     table.setProgram(program);
     renderProblems();
@@ -1487,6 +1488,67 @@
       touch();
     });
 
+    // Bar between the tapes and the views (diagram, table, trace).
+    var hsplit = $('hsplit');
+    // The stage never gets shorter than its controls plus one tape
+    // (--stage-min, kept up to date as the controls change size).
+    var stageMin = 160;
+    function updateStageMin() {
+      var stage = $('stage');
+      var tapes = $('tapes');
+      if (!stage.getClientRects().length) { return; }
+      var cs = getComputedStyle(stage);
+      var h = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth || 0) + (parseFloat(getComputedStyle(tapes).minHeight) || 0);
+      Array.prototype.forEach.call(stage.children, function (child) {
+        var ccs = getComputedStyle(child);
+        if (child === tapes || ccs.position === 'absolute' || ccs.display === 'none') { return; }
+        h += child.getBoundingClientRect().height + parseFloat(ccs.marginTop) + parseFloat(ccs.marginBottom);
+      });
+      stageMin = Math.ceil(h) + 1;
+      document.documentElement.style.setProperty('--stage-min', stageMin + 'px');
+    }
+    if (window.ResizeObserver) {
+      var stageParts = new ResizeObserver(updateStageMin);
+      Array.prototype.forEach.call($('stage').children, function (child) { if (child.id !== 'tapes') { stageParts.observe(child); } });
+    }
+    window.addEventListener('resize', updateStageMin);
+    updateStageMin();
+    function maxStage() { return Math.max(stageMin + 10, $('main').clientHeight - 140); }
+    function dragStage(h) {
+      h = Math.round(U.clamp(h, stageMin, maxStage()));
+      settings.stageHeight = h;
+      setStageHeight(h);
+    }
+    hsplit.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      hsplit.setPointerCapture(e.pointerId);
+      hsplit.classList.add('dragging');
+      var top = $('stage').getBoundingClientRect().top;
+      function move(ev) { dragStage(ev.clientY - top); }
+      function up() {
+        hsplit.classList.remove('dragging');
+        hsplit.removeEventListener('pointermove', move);
+        hsplit.removeEventListener('pointerup', up);
+        hsplit.removeEventListener('pointercancel', up);
+        touch();
+      }
+      hsplit.addEventListener('pointermove', move);
+      hsplit.addEventListener('pointerup', up);
+      hsplit.addEventListener('pointercancel', up);
+    });
+    hsplit.addEventListener('dblclick', function () {
+      settings.stageHeight = 0;
+      setStageHeight(0);
+      touch();
+    });
+    hsplit.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') { return; }
+      e.preventDefault();
+      e.stopPropagation();
+      dragStage($('stage').getBoundingClientRect().height + (e.key === 'ArrowUp' ? -30 : 30));
+      touch();
+    });
+
     document.addEventListener('keydown', onKey);
     window.addEventListener('beforeunload', function () { persist.flush(); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) { persist.flush(); } });
@@ -1609,12 +1671,20 @@
 
   /* ================= start ================= */
 
+  // Height of the stage chosen with the bar under it (0 = automatic).
+  function setStageHeight(h) {
+    if (h) { document.documentElement.style.setProperty('--stage-h', h + 'px'); }
+    else { document.documentElement.style.removeProperty('--stage-h'); }
+    appEl.classList.toggle('stage-sized', !!h);
+  }
+
   function boot() {
     if (settings.theme === 'light' || settings.theme === 'dark') { document.documentElement.setAttribute('data-theme', settings.theme); }
     document.body.classList.toggle('reduce-motion', !!settings.reduceMotion);
     appEl.classList.toggle('case-sensitive', !!settings.caseSensitive);
     if (settings.codeSize) { document.documentElement.style.setProperty('--code-size', settings.codeSize + 'px'); }
     if (settings.sideWidth) { document.documentElement.style.setProperty('--side-w', settings.sideWidth + 'px'); }
+    setStageHeight(settings.stageHeight);
     if (['diagram', 'table', 'trace'].indexOf(settings.view) === -1) { settings.view = 'diagram'; }
     appEl.dataset.view = settings.view;
     appEl.dataset.side = 'code';
