@@ -783,23 +783,25 @@
     var reads = [];
     var writes = [];
     var moves = [];
-    var form = U.el('form.pop-form', { autocomplete: 'off' });
+    var form = U.el('form.pop-form' + (k > 2 ? '.wide' : ''), { autocomplete: 'off' });
     var toChip = null;
     var title = U.el('h4', null, [
-      rule ? T('Modifica la regola') : T('Nuova regola'),
-      U.el('span.chip.chip-state', { text: stateLabel(opts.from) }),
-      U.icon('right'),
-      toChip = U.el('span.chip.chip-state', { text: opts.to != null ? stateLabel(opts.to) : '?' })
+      U.el('span.pop-title', { text: rule ? T('Modifica la regola') : T('Nuova regola') }),
+      U.el('span.pop-path', null, [
+        U.el('span.chip.chip-state.from', { text: stateLabel(opts.from), title: stateLabel(opts.from) }),
+        U.icon('right'),
+        toChip = U.el('span.chip.chip-state', { text: opts.to != null ? stateLabel(opts.to) : '?', title: opts.to != null ? stateLabel(opts.to) : null })
+      ])
     ]);
     form.appendChild(title);
     function charInput(value, label, autofocus) {
-      var inp = U.el('input.field', { type: 'text', maxlength: 1, placeholder: '-', value: value === ' ' ? '' : (value || ''), 'aria-label': label, autofocus: autofocus || null, style: 'width:46px;text-align:center' });
+      var inp = U.el('input.field.ch', { type: 'text', maxlength: 1, placeholder: '-', value: value === ' ' ? '' : (value || ''), 'aria-label': label, autofocus: autofocus || null, });
       inp.addEventListener('focus', function () { inp.select(); });
       inp.addEventListener('input', function () { check(); });
       return inp;
     }
-    var readRow = U.el('div', { style: 'display:flex;gap:6px' });
-    var writeRow = U.el('div', { style: 'display:flex;gap:6px' });
+    var readRow = U.el('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' });
+    var writeRow = U.el('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' });
     var moveRow = U.el('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' });
     for (var t = 0; t < k; t++) {
       var ri = charInput(init ? init.read[t] : '', T('Simbolo letto') + (k > 1 ? T(' sul nastro ') + (t + 1) : ''), t === 0 && !opts.preset);
@@ -829,9 +831,9 @@
     var listId = 'states-' + Math.random().toString(36).slice(2, 7);
     var dl = U.el('datalist', { id: listId });
     p.states.forEach(function (s) { dl.appendChild(U.el('option', { value: stateLabel(s) })); });
-    var toInput = U.el('input.field', { type: 'text', list: listId, value: opts.to != null ? stateLabel(opts.to) : opts.toDefault != null ? stateLabel(opts.toDefault) : nextFreeState(p), 'aria-label': T('Stato di arrivo'), style: 'width:120px' });
+    var toInput = U.el('input.field', { type: 'text', list: listId, value: opts.to != null ? stateLabel(opts.to) : opts.toDefault != null ? stateLabel(opts.toDefault) : nextFreeState(p), 'aria-label': T('Stato di arrivo'), style: 'width:100%;max-width:200px' });
     toInput.addEventListener('input', check);
-    function syncChip() { toChip.textContent = toInput.value.trim() ? (cs ? toInput.value.trim() : toInput.value.trim().toUpperCase()) : '?'; }
+    function syncChip() { toChip.textContent = toInput.value.trim() ? (cs ? toInput.value.trim() : toInput.value.trim().toUpperCase()) : '?'; toChip.title = toChip.textContent; }
     toInput.addEventListener('input', syncChip);
     syncChip();
     form.appendChild(U.el('div.pop-row', null, [U.el('label', { text: T('Vado in') }), U.el('div', null, [toInput, dl])]));

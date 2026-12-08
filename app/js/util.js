@@ -233,6 +233,7 @@
     if (!p.hidden) { U.closePopover(); }
     p.innerHTML = '';
     p.appendChild(content);
+    p.classList.toggle('wide', !!(content.classList && content.classList.contains('wide')));
     p.hidden = false;
     popOnClose = opts.onClose || null;
     var pw = p.offsetWidth;

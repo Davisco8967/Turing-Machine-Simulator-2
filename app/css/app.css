@@ -1064,22 +1064,34 @@ input[type="range"]:disabled { opacity: .4; cursor: default; }
   box-shadow: var(--shadow);
   animation: fade .15s;
 }
-.popover h4 { margin: 0 0 10px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-.popover h4 .chip { height: 22px; font-size: 12.5px; }
+.popover.wide { width: 440px; }
+.popover h4 { margin: 0 0 10px; font-size: 13.5px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+.popover h4 .chip { display: block; height: 22px; line-height: 22px; font-size: 12.5px; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.popover h4 .ic { flex: none; }
+.pop-title { white-space: nowrap; }
+.pop-path { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.pop-path .chip.from { flex: none; max-width: 48%; }
 .pop-rules { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
 .pop-rule { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; border-radius: 9px; background: var(--surface-2); font: 500 13px var(--font-tape); }
 .pop-rule .ln { margin-left: auto; font: 500 11px var(--font-code); color: var(--muted); }
 .pop-rule .icon-btn { min-width: 28px; height: 28px; }
 .pop-form { display: grid; gap: 10px; }
-.pop-row { display: grid; grid-template-columns: 82px 1fr; gap: 8px; align-items: center; }
+.pop-row { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 8px; align-items: center; }
+.pop-row > * { min-width: 0; }
 .pop-row label { font-size: 12px; color: var(--muted); font-weight: 500; }
 .pop-row .field { height: 34px; text-transform: uppercase; }
+.pop-row .field.ch { width: 46px; text-align: center; }
+@media (max-width: 480px) {
+  .popover.wide .pop-row { grid-template-columns: 62px minmax(0, 1fr); }
+  .popover.wide .pop-row .field.ch { width: 40px; }
+  .popover.wide .seg button { min-width: 34px; padding: 0 8px; }
+}
 .app.case-sensitive ~ .popover .pop-row .field { text-transform: none; }
 .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--surface-3); gap: 2px; }
 .seg button { height: 28px; min-width: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: 600 13px var(--font-ui); }
 .seg button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
 .pop-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 4px; }
-.pop-note { font-size: 12px; color: var(--muted); }
+.pop-note { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 
 .toasts { position: fixed; z-index: 60; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
 .toast {
