@@ -1,7 +1,7 @@
 /* Offline support: every file of the app is cached at install time. Pages
    and files are served from the cache and refreshed in the background, so a
    new version is used from the next visit. */
-var VERSION = 'tms2-v4';
+var VERSION = 'tms2-v5';
 var FILES = [
   './',
   'index.html',

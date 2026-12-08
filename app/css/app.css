@@ -659,6 +659,13 @@ body:not(.lim) .app.many .stage > .tapes { gap: 8px; padding-top: 54px; }
 .chip-move { background: var(--cyan-soft); color: var(--cyan); font-family: var(--font-ui); font-size: 12.5px; font-weight: 600; }
 .chip-move .ic { width: 14px; height: 14px; }
 .chip-out { background: var(--pink-soft); color: var(--pink); box-shadow: inset 0 0 0 1px var(--pink-line); max-width: 360px; overflow: hidden; text-overflow: ellipsis; }
+/* A long result (the calculator prints numbers of hundreds of digits) wraps
+   on up to three lines; the whole text is in the tooltip and on the tape. */
+.narration .chip-out.long {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  height: auto; max-width: 100%; padding: 5px 9px;
+  line-height: 1.4; white-space: normal; word-break: break-all; text-align: left;
+}
 .narration.halt { color: var(--ink); }
 .narration .halt-icon { width: 18px; height: 18px; color: var(--pink); }
 .narration.limit { color: var(--amber); }

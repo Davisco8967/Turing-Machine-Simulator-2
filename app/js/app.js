@@ -392,7 +392,7 @@
         chipState(v.stateName()),
         U.el('span.arrow', { text: '·' }),
         U.el('span', { text: 'risultato' }),
-        out ? U.el('span.chip.chip-out', { text: out, title: out }) : U.el('span.chip.chip-sym.blank', { text: 'nastro vuoto' })
+        out ? U.el('span.chip.chip-out' + (out.length > 40 ? '.long' : ''), { text: out, title: out }) : U.el('span.chip.chip-sym.blank', { text: 'nastro vuoto' })
       ]);
       return;
     }
@@ -1054,15 +1054,16 @@
     ]));
   }
 
-  function loadExample(ex) {
+  function loadExample(ex, first) {
     var inputs = (ex.tapes || [ex.tape]).slice();
+    if (first != null) { inputs[0] = first; }
     var rec = programs.find(function (p) { return p.exampleId === ex.id && p.code === ex.code; });
     if (rec) {
       rec.inputs = inputs;
       rec.updated = Date.now();
     } else {
       rec = newRecord(ex.title, ex.code, inputs, { exampleId: ex.id });
-      if (ex.expected != null) { rec.tests = [{ input: inputs[0], expected: ex.expected }]; }
+      if (ex.expected != null) { rec.tests = [{ input: (ex.tapes || [ex.tape])[0], expected: ex.expected }]; }
       programs.push(rec);
     }
     openProgram(rec);
@@ -1603,7 +1604,7 @@
     }
   }
 
-  /* ---------- links: #p=<program> and #e=<exercise> ---------- */
+  /* ---------- links: #p=<program>, #e=<exercise>, #esempio=<example>[&nastro=<input>] ---------- */
 
   function clearHash() {
     if (location.hash && history.replaceState) { history.replaceState(null, '', location.pathname + location.search); }
@@ -1612,6 +1613,7 @@
   function openFromHash(first) {
     var shared = TMS.share.fromLocation();
     var exMatch = /[#&]e=([\w-]+)/.exec(location.hash);
+    var sampleMatch = /[#&]esempio=([\w-]+)/.exec(location.hash);
     if (shared) {
       clearHash();
       return shared.then(importShared, function () {
@@ -1626,6 +1628,19 @@
         return Promise.resolve();
       }
       U.toast('Esercizio non trovato', 'err');
+    }
+    if (sampleMatch) {
+      var tapeMatch = /[#&]nastro=([^&]*)/.exec(location.hash);
+      var sample = TMS.examples.find(function (x) { return x.id === sampleMatch[1]; });
+      clearHash();
+      if (sample) {
+        var input = null;
+        if (tapeMatch) { try { input = decodeURIComponent(tapeMatch[1]); } catch (err) { input = null; } }
+        loadExample(sample, input);
+        U.toast(sample.title + ': premi Esegui', 'ok');
+        return Promise.resolve();
+      }
+      U.toast('Esempio non trovato', 'err');
     }
     if (first) { openInitial(); }
     return Promise.resolve();

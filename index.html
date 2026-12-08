@@ -203,6 +203,74 @@
     </div>
   </section>
 
+  <!-- TRY THIS: the biggest example, a six-tape calculator -->
+  <section class="section try-sec" id="da-provare" aria-labelledby="tryTitle">
+    <div class="wrap">
+      <header class="head center" data-reveal>
+        <p class="eyebrow">Da provare</p>
+        <h2 id="tryTitle">Una calcolatrice fatta solo di regole</h2>
+        <p>Fra gli esempi c'è una macchina enorme. Somma, sottrae, moltiplica, fa potenze e fattoriali con numeri lunghi quanto vuoi, cifra per cifra, come faresti tu in colonna. Scegli un conto e guardala lavorare.</p>
+      </header>
+      <div class="try" data-reveal>
+        <div class="card try-machine">
+          <div class="try-stats"><span>6 nastri</span><span>63 stati</span><span>2174 regole</span></div>
+          <ul class="try-tapes">
+            <li><b>N1</b>il conto e, alla fine, il risultato</li>
+            <li><b>N2</b>A, il numero da sommare</li>
+            <li><b>N3</b>B, le cifre del moltiplicatore</li>
+            <li><b>N4</b>R, il risultato che cresce</li>
+            <li><b>N5</b>quante volte sommare ancora A</li>
+            <li><b>N6</b>il contatore di potenze e fattoriali</li>
+          </ul>
+          <p class="try-lbl">Una regola, venti parti</p>
+          <pre class="try-rule" tabindex="0" aria-label="Una regola della calcolatrice"><span class="s">(0</span>, [1..9], -, -, -, -, -,  <span class="s">cifre</span>,
+ <span class="w">[1..9], [1..9], -, -, -, [1..9]</span>,
+ <span class="m">&gt;, &gt;, -, -, -, &gt;</span>)</pre>
+          <p class="try-small">Legge la prima cifra del conto, la copia su N2 e N6 e muove tre testine. Le parentesi quadre fanno nove regole in una.</p>
+        </div>
+        <div class="try-ops">
+          <a class="try-op" href="app/#esempio=calcolatrice&amp;nastro=2%5E100">
+            <span class="try-k">Una potenza</span>
+            <code class="try-in">2^100</code>
+            <span class="try-out">= 1267650600228229401496703205376</span>
+            <span class="try-meta">14.132 passi<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+          <a class="try-op" href="app/#esempio=calcolatrice&amp;nastro=30!">
+            <span class="try-k">Un fattoriale</span>
+            <code class="try-in">30!</code>
+            <span class="try-out">= 265252859812191058636308480000000</span>
+            <span class="try-meta">8.889 passi<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+          <a class="try-op" href="app/#esempio=calcolatrice&amp;nastro=123456789*987654321">
+            <span class="try-k">Nove cifre per nove</span>
+            <code class="try-in">123456789*987654321</code>
+            <span class="try-out">= 121932631112635269</span>
+            <span class="try-meta">1.564 passi<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+          <a class="try-op" href="app/#esempio=calcolatrice&amp;nastro=12345679*81">
+            <span class="try-k">Un trucco curioso</span>
+            <code class="try-in">12345679*81</code>
+            <span class="try-out">= 999999999</span>
+            <span class="try-meta">245 passi<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+          <a class="try-op" href="app/#esempio=calcolatrice&amp;nastro=5-12">
+            <span class="try-k">Anche sotto zero</span>
+            <code class="try-in">5-12</code>
+            <span class="try-out">= -7</span>
+            <span class="try-meta">15 passi<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+          <a class="try-op" href="app/#esempio=calcolatrice&amp;nastro=100!">
+            <span class="try-k">La sfida</span>
+            <code class="try-in">100!</code>
+            <span class="try-out">= 9332621544394415268169923885626670049071596826438…</span>
+            <span class="try-meta">158 cifre, 167.697 passi<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <p class="try-note">Si apre in TMS2 con il conto già sul primo nastro: premi <b>Esegui</b>, o il tasto <kbd>Fine</kbd> per saltare al risultato. Poi scrivi il tuo, senza spazi: <code>+</code> <code>-</code> <code>*</code> <code>^</code> <code>!</code>.</p>
+    </div>
+  </section>
+
   <!-- THREE VIEWS -->
   <section class="section views" id="viste" aria-labelledby="visteTitle">
     <div class="wrap">
@@ -419,6 +487,7 @@
       <h4>Simulatore</h4>
       <a href="app/">Apri TMS2</a>
       <a href="#prova">Esempi</a>
+      <a href="#da-provare">La calcolatrice</a>
       <a href="#viste">Le tre viste</a>
       <a href="#classe">In classe</a>
     </nav>
